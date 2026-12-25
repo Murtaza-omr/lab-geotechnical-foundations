@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this lab, please cite it as below."
+title: "LAB 19 — Geotechnical Engineering & Foundation Lab"
+abstract: "Interactive bilingual university lab (MURTAZA ENGINEERING & TECHNOLOGY LABS): soil phase relations and simplified fine-grained USCS classification, compaction with zero-air-voids curve, Darcy permeability and effective stress, Terzaghi consolidation settlement with OCR, Mohr-Coulomb shear strength, Meyerhof bearing capacity, Rankine earth pressure, infinite-slope stability, and direct-shear/Proctor CSV analysis. All values computed live with documented model limits."
+type: software
+authors:
+  - name: "Mortada"
+    alias: "Developer Mortada / المطور مرتضى"
+version: "1.0.0"
+date-released: "2026-12-25"
+url: "https://murtaza-omr.github.io/lab-geotechnical-foundations/"
+repository-code: "https://github.com/Murtaza-omr/lab-geotechnical-foundations"
+license: MIT
+keywords:
+  - geotechnical engineering
+  - soil mechanics
+  - bearing capacity
+  - consolidation
+  - earth pressure
+  - slope stability
+  - USCS
+  - Proctor compaction

@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-mz-theme="network">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LAB 19 — مختبر الهندسة الجيوتقنية والأساسات | Geotechnical Engineering &amp; Foundation Lab</title>
+<meta name="description" content="مختبر جامعي تفاعلي: علاقات أطوار وتصنيف USCS مبسط، دمك ونفاذية دارسي وإجهاد فعال، هبوط انضغاط تيرزاغي مع OCR، مقاومة قص موهر-كولوم، قدرة تحمل مايرهوف وضغط تربة رانكين واستقرار منحدر، وCSV قص مباشر وبروكتور — محسوب لحظيا بحدود نموذج موثقة. Interactive university lab: phase relations and simplified USCS, compaction, Darcy permeability and effective stress, Terzaghi consolidation with OCR, Mohr-Coulomb shear, Meyerhof bearing capacity, Rankine earth pressure, slope stability, direct-shear and Proctor CSV — computed live with documented limits.">
+<meta name="author" content="Developer Mortada">
+<meta property="og:title" content="LAB 19 — Geotechnical Engineering &amp; Foundation Lab">
+<meta property="og:description" content="MURTAZA ENGINEERING &amp; TECHNOLOGY LABS — Developer: MURTAZA">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://murtaza-omr.github.io/lab-geotechnical-foundations/">
+<style>
+
+:root{--bg:#050b18;--bg2:#0a1428;--card:#0d1a33;--card2:#101f3d;--ink:#eaf4ff;--mut:#9db8d8;--em:#34ffb2;--ice:#38e1ff;--vio:#8a7dff;--pink:#ff5ea8;--warn:#ffd166;--bad:#ff6b6b;--line:rgba(56,225,255,.28)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,rgba(138,125,255,.22),transparent 60%),radial-gradient(1000px 500px at 10% 0%,rgba(52,255,178,.14),transparent 55%),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;overflow-x:hidden}
+a{color:var(--ice)}
+:focus-visible{outline:3px solid var(--em);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 14px 90px;position:relative;z-index:1}
+header.hero{padding:34px 0 10px;text-align:center}
+.kicker{letter-spacing:.22em;font-weight:800;color:var(--em);font-size:.82rem}
+h1{font-size:clamp(1.6rem,5vw,2.9rem);margin:.25em 0 .15em;line-height:1.3}
+.sub{color:var(--mut);max-width:880px;margin:0 auto}
+.dev{font-weight:800;color:var(--ice)}
+nav.top{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:18px 0 6px}
+.btn,button.act,label.act{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);text-decoration:none;font-weight:700;cursor:pointer;font-size:.95rem}
+.btn:hover,button.act:hover,label.act:hover{background:rgba(56,225,255,.18)}
+button.act.primary{background:linear-gradient(90deg,rgba(52,255,178,.25),rgba(56,225,255,.25))}
+.langbar{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.langbar button{min-width:88px}
+.langbar button[aria-pressed="true"]{background:rgba(52,255,178,.28);border-color:var(--em)}
+section{margin-top:34px}
+h2{font-size:clamp(1.3rem,3.4vw,1.9rem);margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 14px;max-width:940px}
+.card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 14px 40px rgba(0,0,0,.4)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(158px,1fr));gap:12px}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:16px;padding:14px;min-height:104px}
+.kpi .kl{color:var(--mut);font-size:.86rem;font-weight:700}
+.kpi .kv{font-size:clamp(1.02rem,4.2vw,1.45rem);font-weight:900;color:var(--em);direction:ltr;text-align:start;unicode-bidi:isolate;word-break:break-word;overflow-wrap:anywhere;line-height:1.3}
+.kpi.warn{border-color:rgba(255,209,102,.75)}.kpi.warn .kv{color:var(--warn)}
+.kpi.bad{border-color:rgba(255,107,107,.8)}.kpi.bad .kv{color:var(--bad)}
+.kpi .ku{color:var(--ice);font-size:.85rem;font-weight:700}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.grid2>*{min-width:0}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:12px 16px}
+.ctl label{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+.ctl .row{display:flex;align-items:center;gap:8px}
+.ctl input[type=number],.ctl input[type=text]{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem;direction:ltr}
+.ctl select{width:100%;min-height:44px;border-radius:10px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:6px 8px;font-size:1rem}
+.ctl .unit{color:var(--mut);font-size:.85rem;white-space:nowrap}
+textarea{width:100%;min-height:110px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:10px;font-family:ui-monospace,Menlo,Consolas,monospace;direction:ltr;text-align:left}
+.results{margin-top:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:320px}
+th,td{padding:8px 10px;border-bottom:1px solid rgba(56,225,255,.16);text-align:start;vertical-align:top}
+th{color:var(--ice)}
+td.v{font-weight:800;color:var(--em);direction:ltr;text-align:end;white-space:nowrap;unicode-bidi:isolate}
+html[dir=ltr] td.v{text-align:right}
+.warnbox{margin-top:12px;display:grid;gap:8px}
+.warn{border:1px solid rgba(255,209,102,.55);background:rgba(255,209,102,.1);color:#ffe9b0;border-radius:12px;padding:10px 12px;font-weight:700}
+.warn.bad{border-color:rgba(255,107,107,.6);background:rgba(255,107,107,.1);color:#ffc4c4}
+.warn.ok{border-color:rgba(52,255,178,.5);background:rgba(52,255,178,.08);color:#c9ffe9}
+canvas.plot{width:100%;height:auto;display:block;background:rgba(4,10,26,.65);border:1px solid var(--line);border-radius:16px;direction:ltr}
+.figcap{color:var(--mut);font-size:.9rem;margin-top:6px}
+.eq{direction:ltr;text-align:left;font-family:ui-monospace,Menlo,Consolas,monospace;background:rgba(4,10,26,.6);border:1px solid var(--line);border-radius:12px;padding:12px;overflow-x:auto;white-space:pre-wrap;word-break:break-word}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.filewrap{position:relative;display:inline-flex}
+.filewrap input[type=file]{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.filewrap input[type=file]:focus-visible+label{outline:3px solid var(--em);outline-offset:2px}
+#eventLog{list-style:none;margin:0;padding:0;display:grid;gap:6px;max-height:220px;overflow:auto}
+#eventLog li{border:1px solid rgba(56,225,255,.18);border-radius:10px;padding:7px 10px;color:var(--mut);font-size:.92rem}
+#eventLog b{color:var(--ice)}
+footer{margin-top:44px;text-align:center;color:var(--mut)}
+footer .card{padding:20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* Sabouna AI */
+#sabBtn{position:fixed;bottom:18px;inset-inline-end:18px;width:66px;height:66px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:radial-gradient(circle at 32% 28%,#ff9a9a,#f43f3f 45%,#b3001b 100%);box-shadow:0 12px 34px rgba(244,63,63,.5);cursor:pointer;z-index:60;padding:0}
+#sabBtn .eye{position:absolute;top:24px;width:13px;height:17px;background:#fff;border-radius:50%;overflow:hidden}
+#sabBtn .eye.l{left:15px}#sabBtn .eye.r{right:15px}
+#sabBtn .pupil{position:absolute;width:6px;height:8px;background:#141414;border-radius:50%;left:3.5px;top:4.5px}
+#sabPanel{position:fixed;bottom:96px;inset-inline-end:18px;width:min(380px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 120px));display:none;flex-direction:column;background:linear-gradient(180deg,#12244a,#0a1730);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:61;overflow:hidden}
+#sabPanel.open{display:flex}
+#sabHead{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:900}
+#sabHead button{background:none;border:none;color:var(--ink);font-size:1.3rem;cursor:pointer;min-width:44px;min-height:44px}
+#sabMsgs{padding:12px 14px;overflow-y:auto;display:grid;gap:8px;flex:1}
+.msg{border-radius:14px;padding:9px 12px;max-width:92%;white-space:pre-wrap;word-break:break-word}
+.msg.bot{background:rgba(56,225,255,.12);justify-self:start}
+.msg.user{background:rgba(52,255,178,.18);justify-self:end}
+#sabQuick{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 8px}
+#sabQuick button{border:1px solid var(--line);background:rgba(56,225,255,.08);color:var(--ink);border-radius:999px;padding:7px 11px;cursor:pointer;min-height:44px;font-size:.85rem}
+#sabForm{display:flex;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+#sabInput{flex:1;min-width:0;min-height:44px;border-radius:12px;border:1px solid var(--line);background:#081226;color:var(--ink);padding:8px 10px;font-size:1rem}
+@media(max-width:480px){.kpis{grid-template-columns:repeat(auto-fit,minmax(138px,1fr))}.card{padding:14px}table{min-width:250px}footer a{display:inline-block;padding:8px 2px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+
+label.ctl{display:block}label.ctl>span:first-child{display:block;font-weight:700;font-size:.92rem;margin-bottom:4px}
+canvas.plot{width:100%;height:auto;display:block;background:rgba(4,10,26,.45);border:1px solid var(--line);border-radius:14px;margin-top:14px}
+.tablewrap{overflow-x:auto}h3{margin:22px 0 8px}
+td.v{white-space:normal!important;overflow-wrap:anywhere}
+footer a{display:inline-flex;align-items:center;min-height:44px;padding:8px 4px}
+.filewrap:focus-within{outline:3px solid var(--em);outline-offset:2px}
+.howto{margin-top:16px}.howto ol{margin:8px 0;padding-inline-start:22px;color:var(--mut)}
+
+
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — حركة محسوسة فوراً على الهاتف بدون لمس ===== */
+@property --mz-ang{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes mz-spin{to{--mz-ang:360deg}}
+@keyframes mz-flow{to{background-position:200% 50%}}
+@keyframes mz-glowpulse{0%,100%{box-shadow:0 0 0 1px rgba(56,225,255,.25),0 8px 32px rgba(0,0,0,.35),0 0 22px rgba(52,255,178,.10)}50%{box-shadow:0 0 0 1px rgba(138,125,255,.45),0 8px 32px rgba(0,0,0,.35),0 0 34px rgba(56,225,255,.28)}}
+@keyframes mz-float{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes mz-pulse-ic{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(56,225,255,.4))}50%{transform:scale(1.14);filter:drop-shadow(0 0 9px rgba(52,255,178,.85))}}
+@keyframes mz-shine{0%{transform:translateX(-160%) skewX(-18deg)}55%,100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes mz-kenburns{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.12) translate(-1.5%,1.5%)}}
+@keyframes mz-barflow{to{background-position:200% 0}}
+.mz-scene{position:relative;height:300px;max-width:1180px;margin:16px auto 8px;border-radius:26px;overflow:hidden;
+ background:radial-gradient(120% 160% at 50% 0%,rgba(20,60,110,.55),rgba(4,10,26,.92) 65%);
+ border:1px solid rgba(56,225,255,.35);box-shadow:0 18px 50px rgba(0,0,0,.5),0 0 44px rgba(56,225,255,.18),inset 0 0 60px rgba(138,125,255,.12)}
+.mz-scene::before{content:"";position:absolute;inset:-2px;border-radius:28px;padding:2px;pointer-events:none;
+ background:conic-gradient(from var(--mz-ang),#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+ animation:mz-spin 6s linear infinite}
+.mz-scene canvas{position:absolute;inset:0;width:100%;height:100%}
+.mz-scene .mz-cap{position:absolute;bottom:12px;inset-inline:0;text-align:center;font-weight:900;letter-spacing:.16em;
+ font-size:.8rem;color:#c9f6ff;text-shadow:0 0 14px rgba(56,225,255,.9);pointer-events:none}
+@media(max-width:640px){.mz-scene{height:270px;margin-inline:10px}}
+h1{background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;
+ animation:mz-flow 7s linear infinite;filter:drop-shadow(0 0 16px rgba(56,225,255,.35))}
+.card,.kpi,.tile,.panel,.stat,.glass{position:relative;overflow:hidden;animation:mz-glowpulse 4.5s ease-in-out infinite}
+.card:nth-child(3n),.kpi:nth-child(3n){animation-delay:1.2s}.card:nth-child(3n+1),.kpi:nth-child(3n+1){animation-delay:2.4s}
+.card::before,.kpi::before,.panel::before{content:"";position:absolute;top:0;inset-inline:0;height:3px;pointer-events:none;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 5s linear infinite}
+.ic,svg.ic,.icon{animation:mz-float 3.6s ease-in-out infinite;transform-origin:center}
+.card .ic,.kpi .ic{animation:mz-pulse-ic 3s ease-in-out infinite}
+h2{position:relative}
+h2::after{content:"";display:block;height:3px;width:min(220px,60%);margin-top:8px;border-radius:3px;
+ background:linear-gradient(90deg,#34ffb2,#38e1ff,#8a7dff,#ff5ea8,#34ffb2);background-size:200% 100%;animation:mz-barflow 4s linear infinite}
+button,.btn,.act{position:relative;overflow:hidden}
+button::after,.btn::after,.act::after{content:"";position:absolute;top:0;bottom:0;width:45%;left:0;pointer-events:none;
+ background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);animation:mz-shine 3.8s ease-in-out infinite}
+img{animation:mz-kenburns 14s ease-in-out infinite alternate}
+.mz-particles{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.55;filter:saturate(1.7) brightness(1.6)}
+@media(prefers-reduced-motion:reduce){.mz-scene::before,h1,.card,.kpi,.tile,.panel,.stat,.glass,.ic,svg.ic,.icon,
+ h2::after,button::after,.btn::after,.act::after,img,.card::before,.kpi::before,.panel::before{animation:none!important}
+ .mz-particles{display:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+<div class="kicker">MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 19</div>
+<h1 data-ar="مختبر الهندسة الجيوتقنية والأساسات" data-en="Geotechnical Engineering &amp; Foundation Lab">مختبر الهندسة الجيوتقنية والأساسات</h1>
+<p class="sub" data-ar="مختبر جامعي تفاعلي بحسابات حقيقية: علاقات الأطوار وتصنيف USCS المبسط وحدود أتربرغ، الدمك ومنحنى انعدام الهواء والنفاذية بدارسي والإجهاد الفعّال، هبوط الانضغاط بتيرزاغي مع OCR، مقاومة القص موهر–كولوم ودائرة موهر، قدرة تحمل الأساسات بمايرهوف وضغط التربة رانكين واستقرار المنحدر اللانهائي، وتحليل CSV للقص المباشر وبروكتور — نماذج مبسطة/تجريبية موسومة وحدودها موثقة، بلا ادعاء قياسات حقيقية ولا تصميم إنشائي." data-en="An interactive university lab with real calculations: phase relations, simplified USCS classification and Atterberg limits, compaction with the zero-air-voids curve, Darcy permeability and effective stress, Terzaghi consolidation settlement with OCR, Mohr–Coulomb shear strength and Mohr's circle, Meyerhof bearing capacity, Rankine earth pressure and infinite-slope stability, plus direct-shear and Proctor CSV analysis — simplified/empirical models are labelled, limits documented, and no real measurements or structural design are claimed.">مختبر جامعي تفاعلي: أطوار التربة وتصنيفها، الدمك والنفاذية، الانضغاط، مقاومة القص، قدرة التحمل وضغط التربة والمنحدرات — نماذج موسومة وحدود موثقة.</p>
+<p class="dev" data-ar="المطور مرتضى / Developer Mortada · Developer: MURTAZA" data-en="Developer Mortada / المطور مرتضى · Developer: MURTAZA">المطور مرتضى / Developer Mortada · Developer: MURTAZA</p>
+<nav class="top" aria-label="أقسام المختبر" data-ar-label="أقسام المختبر" data-en-label="Lab sections">
+<a class="btn" href="#dashboard" data-ar="لوحة التحكم" data-en="Dashboard">لوحة التحكم</a>
+<a class="btn" href="#soil" data-ar="الأطوار والتصنيف" data-en="Phase &amp; classification">الأطوار والتصنيف</a>
+<a class="btn" href="#compaction" data-ar="الدمك والنفاذية" data-en="Compaction &amp; flow">الدمك والنفاذية</a>
+<a class="btn" href="#consolidation" data-ar="الانضغاط" data-en="Consolidation">الانضغاط</a>
+<a class="btn" href="#shear" data-ar="مقاومة القص" data-en="Shear strength">مقاومة القص</a>
+<a class="btn" href="#bearing" data-ar="الأساسات والتربة" data-en="Foundations &amp; earth">الأساسات والتربة</a>
+<a class="btn" href="#data" data-ar="بيانات CSV" data-en="CSV data">بيانات CSV</a>
+<a class="btn" href="#theory" data-ar="النظرية والحدود" data-en="Theory &amp; limits">النظرية والحدود</a>
+<a class="btn" href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a>
+</nav>
+<div class="langbar" role="group" aria-label="اللغة" data-ar-label="اللغة" data-en-label="Language">
+<button type="button" class="act" id="langAr" aria-pressed="true">العربية</button>
+<button type="button" class="act" id="langEn" aria-pressed="false">English</button>
+</div>
+</header>
+
+<section id="dashboard">
+<h2 data-ar="لوحة التحكم الحية" data-en="Live dashboard">لوحة التحكم الحية</h2>
+<p class="lead" data-ar="14 مؤشراً محسوباً لحظياً من وحدات الأطوار والدمك والنفاذية والانضغاط والقص والأساسات أدناه — غيّر أي قيمة وستتحدث اللوحة والرسوم فوراً. لا أرقام زينة." data-en="14 indicators computed live from the phase, compaction, permeability, consolidation, shear and foundation modules below — change any value and the dashboard and charts update instantly. No decorative numbers.">14 مؤشراً محسوباً لحظياً — غيّر أي قيمة وستتحدث اللوحة فوراً.</p>
+<div class="kpis" id="kpis"></div>
+<div class="card howto">
+<h3 data-ar="طريقة الاستخدام" data-en="How to use">طريقة الاستخدام</h3>
+<ol>
+<li data-ar="ابدأ من لوحة التحكم: 14 مؤشراً حياً من الوحدات الخمس." data-en="Start at the dashboard: 14 live indicators from the five modules.">ابدأ من لوحة التحكم: 14 مؤشراً حياً.</li>
+<li data-ar="أدخل Gs ومحتوى الماء ونسبة الفراغات وحدّي السيولة واللدونة وراقب التشبع ورمز USCS على مخطط اللدونة." data-en="Enter Gs, water content, void ratio and liquid/plastic limits; watch saturation and the USCS symbol on the plasticity chart.">أدخل خصائص التربة وراقب التشبع والتصنيف.</li>
+<li data-ar="جرّب الدمك والنفاذية: ارفع التدرج الهيدروليكي حتى يقترب من التدرج الحرج وينهار عامل أمان الأنابيب (piping)." data-en="Try compaction and permeability: raise the hydraulic gradient toward the critical gradient and watch the piping safety factor collapse.">جرّب الدمك والنفاذية وعامل أمان الأنابيب.</li>
+<li data-ar="غيّر معامل الانضغاط Cc وOCR وراقب الهبوط؛ وغيّر cv وطول التصريف لمراقبة زمن 90٪ انضغاط." data-en="Change Cc and OCR to watch settlement; change cv and drainage path to watch time to 90% consolidation.">غيّر Cc وOCR للهبوط وcv لزمن الانضغاط.</li>
+<li data-ar="لكل وحدة c وφ خاصان بها: حرّك c/φ القص لدائرة موهر، وc/φ الأساس لقدرة التحمل، وc/φ المنحدر لعامل أمانه." data-en="Each module has its own c/φ: shear c/φ for Mohr's circle, footing c/φ for bearing capacity, slope c/φ for its safety factor.">لكل وحدة c وφ خاصان بها.</li>
+<li data-ar="استورد CSV قص مباشر (sigma_kpa,tau_kpa) أو بروكتور (w_pct,rho_d)، وصدّر CSV/JSON، واسأل صابونة AI عن بياناتك الحية." data-en="Import a direct-shear CSV (sigma_kpa,tau_kpa) or Proctor CSV (w_pct,rho_d), export CSV/JSON, and ask Sabouna AI about your live data.">استورد CSV وصدّر النتائج واسأل صابونة AI.</li>
+</ol>
+<div class="btnrow">
+<button type="button" class="act primary" id="exportCsv" data-ar="تصدير النتائج CSV" data-en="Export results CSV">تصدير النتائج CSV</button>
+<button type="button" class="act" id="exportJson" data-ar="تصدير النتائج JSON" data-en="Export results JSON">تصدير النتائج JSON</button>
+</div>
+</div>
+</section>
+
+<section id="soil">
+<h2 data-ar="١ — علاقات الأطوار والتصنيف" data-en="1 — Phase relations &amp; classification">١ — علاقات الأطوار والتصنيف</h2>
+<p class="lead" data-ar="من Gs ومحتوى الماء w ونسبة الفراغات e: المسامية والتشبع S=w·Gs/e والأوزان الحجمية الجافة والرطبة والمشبعة والمغمورة. حدود أتربرغ تعطي مؤشر اللدونة وخط A ورمز USCS للتربة الناعمة (مبسط موسوم — لا يغني عن ASTM D2487 كاملاً مع التدرج الحبيبي)." data-en="From Gs, water content w and void ratio e: porosity, saturation S=w·Gs/e, and dry/moist/saturated/submerged unit weights. Atterberg limits give plasticity index, the A-line and a fine-grained USCS symbol (labelled simplified — not a substitute for full ASTM D2487 with gradation).">علاقات أطوار وحدود أتربرغ وتصنيف USCS مبسط موسوم.</p>
+<div class="card">
+<div class="controls" id="soilCtl"></div>
+<div class="results" id="soilOut"></div>
+<div class="warnbox" id="soilWarn"></div>
+<canvas class="plot" id="soilCanvas" width="1100" height="520" role="img" aria-label="مخطط اللدونة" data-ar-label="مخطط اللدونة: مؤشر اللدونة مقابل حد السيولة مع خط A" data-en-label="Plasticity chart: plasticity index versus liquid limit with A-line"></canvas>
+<p class="figcap" data-ar="مخطط اللدونة: خط A ‏PI=0.73(LL−20) وخط U ونقطة تربتك؛ LL=50 يفصل المنخفض عن العالي." data-en="Plasticity chart: A-line PI=0.73(LL−20), U-line and your soil point; LL=50 splits low from high plasticity.">مخطط اللدونة مع خط A ونقطة التربة.</p>
+</div>
+</section>
+
+<section id="compaction">
+<h2 data-ar="٢ — الدمك والنفاذية والإجهاد الفعّال" data-en="2 — Compaction, permeability &amp; effective stress">٢ — الدمك والنفاذية والإجهاد الفعّال</h2>
+<p class="lead" data-ar="الدمك النسبي ونسبة فراغات وتشبع عند الكثافة الجافة الميدانية ومنحنى انعدام الهواء (ZAV). جريان دارسي v=k·i وسرعة التسرب والتصريف، التدرج الحرج وعامل أمان الأنابيب، وملف إجهاد كلي/ماء مسامي/فعّال لطبقة واحدة مع منسوب ماء (مبسط موسوم)." data-en="Relative compaction, void ratio and saturation at field dry density, and the zero-air-voids (ZAV) curve. Darcy flow v=k·i, seepage velocity and discharge, critical gradient and piping factor of safety, and a single-layer total/pore/effective stress profile with a water table (labelled simplified).">دمك وZAV ودارسي وتدرج حرج وإجهاد فعّال لطبقة واحدة.</p>
+<div class="card">
+<div class="controls" id="compCtl"></div>
+<div class="results" id="compOut"></div>
+<div class="warnbox" id="compWarn"></div>
+<canvas class="plot" id="compCanvas" width="1100" height="520" role="img" aria-label="منحنى انعدام الهواء" data-ar-label="منحنى انعدام الهواء والوزن الحجمي الجاف مقابل محتوى الماء" data-en-label="Zero-air-voids curve: dry unit weight versus water content"></canvas>
+<p class="figcap" data-ar="منحنى انعدام الهواء γd=Gs·γw/(1+w·Gs) حد فيزيائي لا يمكن تجاوزه؛ النقطة هي حالة الدمك الميدانية." data-en="The zero-air-voids curve γd=Gs·γw/(1+w·Gs) is a physical ceiling that cannot be crossed; the point is the field compaction state.">منحنى ZAV حد فيزيائي؛ النقطة حالة الدمك.</p>
+</div>
+</section>
+
+<section id="consolidation">
+<h2 data-ar="٣ — هبوط الانضغاط (تيرزاغي)" data-en="3 — Consolidation settlement (Terzaghi)">٣ — هبوط الانضغاط (تيرزاغي)</h2>
+<p class="lead" data-ar="هبوط انضغاط أولي أحادي البعد بمعاملي Cc وCr مع تقسيم إعادة الانضغاط عند إجهاد ما قبل الانضغاط σ′p=OCR·σ′₀، وزمن الانضغاط من cv وطول التصريف، ودرجة الانضغاط U(Tv) بسلسلة تيرزاغي. لا يشمل هبوطاً فورياً أو ثانوياً (زحف)." data-en="One-dimensional primary consolidation settlement with Cc and Cr, splitting recompression at preconsolidation stress σ′p=OCR·σ′₀, consolidation time from cv and drainage path, and degree of consolidation U(Tv) by the Terzaghi series. Excludes immediate and secondary (creep) settlement.">هبوط أولي مع OCR وزمن انضغاط؛ بلا هبوط فوري أو ثانوي.</p>
+<div class="card">
+<div class="controls" id="consCtl"></div>
+<div class="results" id="consOut"></div>
+<div class="warnbox" id="consWarn"></div>
+<canvas class="plot" id="consCanvas" width="1100" height="520" role="img" aria-label="درجة الانضغاط مقابل الزمن" data-ar-label="درجة الانضغاط مقابل لوغاريتم الزمن" data-en-label="Degree of consolidation versus log time"></canvas>
+<p class="figcap" data-ar="درجة الانضغاط U مقابل log الزمن (سنوات) ونقطة زمنك؛ U=90٪ عند Tv=0.848." data-en="Degree of consolidation U versus log time (years) with your time point; U=90% at Tv=0.848.">U مقابل لوغاريتم الزمن.</p>
+</div>
+</section>
+
+<section id="shear">
+<h2 data-ar="٤ — مقاومة القص ودائرة موهر" data-en="4 — Shear strength &amp; Mohr's circle">٤ — مقاومة القص ودائرة موهر</h2>
+<p class="lead" data-ar="موهر–كولوم τf=c+σ·tanφ، إجهادات رئيسية واتجاهها من σx وσy وτxy، وقيم p وq، وزاوية احتكاك ثلاثية المحاور بافتراض c=0 موسوم. الانحدار من بيانات قص مباشر في وحدة CSV." data-en="Mohr–Coulomb τf=c+σ·tanφ, principal stresses and orientation from σx, σy, τxy, p and q values, and a triaxial friction angle under a labelled c=0 assumption. Regression from direct-shear data lives in the CSV module.">موهر–كولوم وإجهادات رئيسية ودائرة موهر.</p>
+<div class="card">
+<div class="controls" id="shearCtl"></div>
+<div class="results" id="shearOut"></div>
+<div class="warnbox" id="shearWarn"></div>
+<canvas class="plot" id="shearCanvas" width="1100" height="520" role="img" aria-label="دائرة موهر" data-ar-label="دائرة موهر وغلاف موهر كولوم" data-en-label="Mohr's circle and Mohr-Coulomb envelope"></canvas>
+<p class="figcap" data-ar="دائرة موهر للإجهادات المدخلة وخط فشل موهر–كولوم τ=c+σ·tanφ." data-en="Mohr's circle for the entered stresses and the Mohr–Coulomb failure line τ=c+σ·tanφ.">دائرة موهر وخط الفشل.</p>
+</div>
+</section>
+
+<section id="bearing">
+<h2 data-ar="٥ — قدرة التحمل وضغط التربة والمنحدر" data-en="5 — Bearing capacity, earth pressure &amp; slope">٥ — قدرة التحمل وضغط التربة والمنحدر</h2>
+<p class="lead" data-ar="قدرة تحمل قصوى بعوامل Nc/Nq/Nγ (برانتل/رايسنر/مايرهوف) وعوامل شكل وعمق مايرهوف — تجريبية موسومة، لأساس سطحي على تربة متجانسة بلا ميل أحمال. ضغط رانكين لجدار عمودي وردم أفقي أملس، واستقرار منحدر لانهائي مع نسبة ضغط مسامي ru." data-en="Ultimate bearing capacity with Nc/Nq/Nγ factors (Prandtl/Reissner/Meyerhof) and Meyerhof shape/depth factors — labelled empirical, for a shallow footing on homogeneous soil with vertical load. Rankine pressure for a vertical wall and smooth horizontal backfill, and infinite-slope stability with pore-pressure ratio ru.">مايرهوف ورانكين ومنحدر لانهائي — عوامل تجريبية موسومة.</p>
+<div class="card">
+<div class="controls" id="bearCtl"></div>
+<div class="results" id="bearOut"></div>
+<div class="warnbox" id="bearWarn"></div>
+<canvas class="plot" id="bearCanvas" width="1100" height="520" role="img" aria-label="توزيع ضغط التربة الفعّال" data-ar-label="توزيع ضغط التربة الفعال مقابل العمق" data-en-label="Active earth pressure distribution versus depth"></canvas>
+<p class="figcap" data-ar="ضغط التربة الفعّال σa(z)=Ka(γz+q)−2c√Ka مقابل العمق (يُصفَّر تحت شق الشد)." data-en="Active earth pressure σa(z)=Ka(γz+q)−2c√Ka versus depth (zeroed above the tension crack).">توزيع الضغط الفعّال مقابل العمق.</p>
+</div>
+</section>
+
+<section id="data">
+<h2 data-ar="بيانات CSV — قص مباشر أو بروكتور" data-en="CSV data — direct shear or Proctor">بيانات CSV — قص مباشر أو بروكتور</h2>
+<p class="lead" data-ar="الصق أو استورد: قص مباشر بأعمدة sigma_kpa,tau_kpa لانحدار τ مقابل σ واستخراج c وφ وR²، أو بروكتور بأعمدة w_pct,rho_d لملاءمة تربيعية واستخراج w الأمثل وρd القصوى. يُكتشف النوع من الترويسة تلقائياً. العيّنات اصطناعية تعليمية موسومة؛ بياناتك أنت وحدها قياس حقيقي." data-en="Paste or import: direct shear with sigma_kpa,tau_kpa columns to regress τ on σ for c, φ and R², or Proctor with w_pct,rho_d for a quadratic fit giving optimum w and maximum ρd. Type is auto-detected from the header. Samples are labelled synthetic teaching data; only your own data is a real measurement.">قص مباشر أو بروكتور — اكتشاف تلقائي من الترويسة.</p>
+<div class="card">
+<label for="csvText" data-ar="نص CSV" data-en="CSV text">نص CSV</label>
+<textarea id="csvText" spellcheck="false" placeholder="sigma_kpa,tau_kpa"></textarea>
+<div class="btnrow">
+<button type="button" class="act primary" id="csvAnalyze" data-ar="تحليل CSV" data-en="Analyze CSV">تحليل CSV</button>
+<span class="filewrap"><input type="file" id="csvFile" accept=".csv,text/csv,text/plain"><label class="act" for="csvFile" data-ar="استيراد ملف CSV" data-en="Import CSV file">استيراد ملف CSV</label></span>
+<button type="button" class="act" id="csvSampleShear" data-ar="عيّنة قص اصطناعية موسومة" data-en="Labelled synthetic shear sample">عيّنة قص اصطناعية موسومة</button>
+<button type="button" class="act" id="csvSampleProctor" data-ar="عيّنة بروكتور اصطناعية موسومة" data-en="Labelled synthetic Proctor sample">عيّنة بروكتور اصطناعية موسومة</button>
+</div>
+<div class="results" id="csvOut"></div>
+<div class="warnbox" id="csvWarn"></div>
+</div>
+</section>
+
+<section id="theory">
+<h2 data-ar="النظرية والمعادلات والمراجع وحدود النموذج" data-en="Theory, equations, references &amp; model limits">النظرية والمعادلات والمراجع وحدود النموذج</h2>
+<div class="card">
+<div class="eq">Phase: n=e/(1+e) · S=w·Gs/e · γd=Gs·γw/(1+e) · γ=γd(1+w)
+γsat=(Gs+e)·γw/(1+e) · γ′=γsat−γw · γw=9.81 kN/m³
+Atterberg: PI=LL−PL · LI=(w−PL)/PI · A-line PI=0.73(LL−20) · Activity=PI/clay%
+Compaction: RC=ρd,field/ρd,max · e=Gs·ρw/ρd−1 · ZAV γd=Gs·γw/(1+w·Gs)
+Darcy: v=k·i · vs=v/n · q=k·i·A · ic=(Gs−1)/(1+e) · FS(piping)=ic/i
+Stress: σ=Σγz+q · u=γw·hw · σ′=σ−u
+Consolidation: sc=H/(1+e0)·[Cr·log(σ′p/σ′0)+Cc·log((σ′0+Δσ)/σ′p)] (split by OCR)
+Tv=cv·t/Hdr² · t90=0.848·Hdr²/cv · U: Terzaghi series (√(4Tv/π) for Tv<0.05)
+Shear: τf=c+σ·tanφ · σ1,3=(σx+σy)/2 ± √(((σx−σy)/2)²+τxy²)
+Bearing: Nq=e^(π·tanφ)·tan²(45°+φ/2) · Nc=(Nq−1)·cotφ · Nγ=(Nq−1)·tan(1.4φ) [Meyerhof]
+Meyerhof: sc=1+0.2Kp(B/L), sq=sγ=1+0.1Kp(B/L), dc=1+0.2√Kp(Df/B), dq=dγ=1+0.1√Kp(Df/B)
+qu=c·Nc·sc·dc + γ·Df·Nq·sq·dq + 0.5·γ·B·Nγ·sγ·dγ · qall=qu/FS
+Rankine: Ka=tan²(45°−φ/2) · Kp=tan²(45°+φ/2) · K0≈1−sinφ [Jaky]
+σa(z)=Ka(γz+q)−2c·√Ka · z0=max(0,(2c·√Ka−Ka·q)/(Ka·γ)) · Pa=∫max(0,σa)dz
+Infinite slope: FS=[c+(γ·z·cos²β−u)·tanφ]/(γ·z·sinβ·cosβ), u=ru·γ·z</div>
+<h3 data-ar="المراجع" data-en="References">المراجع</h3>
+<ul>
+<li data-ar="Terzaghi (1943) نظرية الانضغاط وقدرة التحمل؛ Meyerhof (1963) عوامل الشكل والعمق وNγ." data-en="Terzaghi (1943) consolidation and bearing-capacity theory; Meyerhof (1963) shape/depth factors and Nγ.">Terzaghi؛ Meyerhof (1963).</li>
+<li data-ar="Rankine (1857) ضغط التربة؛ Jaky (1944) K0≈1−sinφ؛ Casagrande مخطط اللدونة وخط A." data-en="Rankine (1857) earth pressure; Jaky (1944) K0≈1−sinφ; Casagrande plasticity chart and A-line.">Rankine؛ Jaky؛ Casagrande.</li>
+<li data-ar="Das, Principles of Geotechnical Engineering؛ Craig's Soil Mechanics — الصيغ القياسية المستخدمة هنا." data-en="Das, Principles of Geotechnical Engineering; Craig's Soil Mechanics — the standard forms used here.">Das؛ Craig's Soil Mechanics.</li>
+<li data-ar="ASTM D2487 (تصنيف USCS)، D698/D1557 (بروكتور)، D2435 (انضغاط)، D3080 (قص مباشر) — هذا المختبر يبسّطها تعليمياً ولا يستبدلها." data-en="ASTM D2487 (USCS), D698/D1557 (Proctor), D2435 (consolidation), D3080 (direct shear) — this lab simplifies them for teaching and does not replace them.">ASTM D2487/D698/D2435/D3080 — مبسطة هنا.</li>
+</ul>
+<h3 data-ar="حدود النموذج — اقرأها قبل أي استخدام" data-en="Model limits — read before any use">حدود النموذج</h3>
+<ul>
+<li data-ar="تعليمي فقط: ليس تصميم أساسات ولا تقرير تربة؛ التصميم الحقيقي يحتاج تحريات موقع وفحوص مختبر وأكواد محلية ومهندساً مختصاً." data-en="Teaching only: not foundation design or a soil report; real design needs site investigation, lab testing, local codes and a qualified engineer.">تعليمي فقط، ليس تصميماً.</li>
+<li data-ar="USCS هنا للتربة الناعمة فقط من LL/PI؛ التصنيف الكامل يحتاج تدرجاً حبيبياً وحدوداً ونسب حصى/رمل/ناعم." data-en="USCS here is fine-grained only from LL/PI; full classification needs gradation and gravel/sand/fines fractions.">USCS ناعم فقط هنا.</li>
+<li data-ar="قدرة التحمل: تربة متجانسة، حمل عمودي مركزي، لا ميل/لامركزية/ماء جوفي مصحح/طبقات ضعيفة أسفل؛ عوامل مايرهوف تجريبية." data-en="Bearing: homogeneous soil, vertical centric load; no inclination/eccentricity/groundwater correction/weak layer below; Meyerhof factors are empirical.">قدرة تحمل مبسطة تجريبية.</li>
+<li data-ar="الانضغاط أولي أحادي البعد فقط؛ لا هبوط فوري أو ثانوي، وcv ثابت، وتصريف مثالي." data-en="Primary 1-D consolidation only; no immediate/secondary settlement, constant cv, ideal drainage.">انضغاط أولي فقط.</li>
+<li data-ar="رانكين: جدار عمودي أملس وردم أفقي؛ لا احتكاك جدار. المنحدر اللانهائي: سطح انزلاق موازٍ للسطح وru ثابت." data-en="Rankine: smooth vertical wall, horizontal backfill, no wall friction. Infinite slope: slip plane parallel to surface, constant ru.">رانكين ومنحدر بشروطهما.</li>
+<li data-ar="لا نتيجة هنا قياس حقيقي؛ القياس الوحيد هو CSV الذي تستورده أنت، والعيّنات اصطناعية موسومة." data-en="No result here is a real measurement; the only measurement is a CSV you import, and samples are labelled synthetic.">لا قياسات حقيقية مدعاة.</li>
+</ul>
+</div>
+</section>
+
+<section id="log">
+<h2 data-ar="سجل الأحداث" data-en="Event log">سجل الأحداث</h2>
+<div class="card"><ul id="eventLog"></ul></div>
+</section>
+
+<footer>
+<div class="card">
+<p><strong data-ar="المطور مرتضى / Developer Mortada" data-en="Developer Mortada / المطور مرتضى">المطور مرتضى / Developer Mortada</strong> · MURTAZA ENGINEERING &amp; TECHNOLOGY LABS · LAB 19</p>
+<p>
+<a href="https://instagram.com/hd34" target="_blank" rel="noopener">Instagram @hd34</a> ·
+<a href="tel:+17633422732">+17633422732</a> ·
+<a href="tel:+447576061496">+447576061496</a>
+</p>
+<p>
+<a href="https://murtaza-omr.github.io/lab-geotechnical-foundations/" data-ar="المعاينة" data-en="Preview">المعاينة</a> ·
+<a href="https://github.com/Murtaza-omr/lab-geotechnical-foundations" data-ar="المستودع" data-en="Repository">المستودع</a> ·
+<a href="https://murtaza-omr.github.io/murtaza-engineering-labs/" data-ar="المنصة الموحدة" data-en="Unified platform">المنصة الموحدة</a> ·
+<a href="https://murtaza-omr.github.io/" data-ar="منصة المطور مرتضى" data-en="Mortada Platform">منصة المطور مرتضى</a>
+</p>
+</div>
+</footer>
+</div>
+
+<button type="button" id="sabBtn" aria-label="صابونة AI" data-ar-label="صابونة AI" data-en-label="Sabouna AI" aria-haspopup="dialog" aria-expanded="false" aria-controls="sabPanel">
+<span class="eye l"><span class="pupil"></span></span><span class="eye r"><span class="pupil"></span></span>
+</button>
+<div id="sabPanel" role="dialog" aria-label="صابونة AI" data-ar-label="صابونة AI" data-en-label="Sabouna AI">
+<div id="sabHead"><span data-ar="صابونة AI" data-en="Sabouna AI">صابونة AI</span><button type="button" id="sabClose" aria-label="إغلاق" data-ar-label="إغلاق" data-en-label="Close">×</button></div>
+<div id="sabMsgs" role="log" aria-live="polite"></div>
+<div id="sabQuick"></div>
+<form id="sabForm"><label class="sr" for="sabInput" data-ar="اسأل صابونة" data-en="Ask Sabouna">اسأل صابونة</label><input id="sabInput" autocomplete="off"><button type="submit" class="act" data-ar="إرسال" data-en="Send">إرسال</button></form>
+</div>
+
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+let lang="ar";
+try{const q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase();
+ lang=q==="en"?"en":q==="ar"?"ar":(localStorage.getItem("lab19-lang")==="en"?"en":"ar");}catch(e){}
+const isAr=()=>lang==="ar";
+const L=(ar,en)=>isAr()?ar:en;
+const GW=9.81, D2R=Math.PI/180;
+const fmtCache={};
+function fmt(x,d){if(x===null||x===undefined||!Number.isFinite(x))return "—";
+ const dd=d===undefined?2:d;
+ if(x!==0&&(Math.abs(x)>=1e7||Math.abs(x)<Math.pow(10,-dd)/2))return Number(x).toExponential(3);
+ if(!fmtCache[dd])fmtCache[dd]=new Intl.NumberFormat("en-US",{minimumFractionDigits:dd,maximumFractionDigits:dd});
+ return fmtCache[dd].format(Number(x));}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function clamp(x,a,b){return Math.min(b,Math.max(a,x));}
+function num(id,def){const el=$(id);if(!el)return def;const v=parseFloat(el.value);return Number.isFinite(v)?v:def;}
+let state=null,csvState=null;
+const events=[];
+function logEvent(ar,en){events.unshift({t:new Date(),ar,en});if(events.length>30)events.pop();renderLog();}
+function renderLog(){const el=$("eventLog");if(el)el.innerHTML=events.map(e=>"<li><b>"+e.t.toLocaleTimeString(isAr()?"ar-IQ":"en-GB")+"</b> "+esc(isAr()?e.ar:e.en)+"</li>").join("");}
+function tableHtml(rows){return '<div class="tablewrap"><table><tbody>'+rows.map(r=>'<tr><th scope="row">'+esc(r[0])+'</th><td class="v">'+esc(r[1])+"</td></tr>").join("")+"</tbody></table></div>";}
+function warnHtml(list){return list.map(w=>'<div class="warn'+(w[1]?" "+w[1]:"")+'">'+esc(w[0])+"</div>").join("");}
+function kpiHtml(items){return items.map(i=>'<div class="kpi'+(i[2]?" "+i[2]:"")+'"><div class="kl">'+esc(i[0])+'</div><div class="kv">'+esc(i[1])+'</div><div class="ku">'+esc(i[3]||"")+"</div></div>").join("");}
+
+/* ---------- controls ---------- */
+const CTLS={
+soilCtl:[
+ ["Gs","الوزن النوعي Gs","Specific gravity Gs",2.65,"—","0.01"],
+ ["wPct","محتوى الماء w","Water content w",18,"%","0.1"],
+ ["eVoid","نسبة الفراغات e","Void ratio e",0.65,"—","0.01"],
+ ["LL","حد السيولة LL","Liquid limit LL",45,"%","0.5"],
+ ["PL","حد اللدونة PL","Plastic limit PL",22,"%","0.5"],
+ ["clayPct","نسبة الطين (<2µm)","Clay fraction (<2µm)",35,"%","1"]],
+compCtl:[
+ ["rhoD","الكثافة الجافة الميدانية ρd","Field dry density ρd",1.75,"Mg/m³","0.01"],
+ ["rhoDmax","الكثافة الجافة القصوى ρd,max (بروكتور)","Max dry density ρd,max (Proctor)",1.92,"Mg/m³","0.01"],
+ ["wComp","محتوى ماء الدمك","Compaction water content",12,"%","0.1"],
+ ["kPerm","النفاذية k","Permeability k",0.00001,"m/s","any"],
+ ["gradI","التدرج الهيدروليكي i","Hydraulic gradient i",0.5,"—","0.05"],
+ ["areaA","مساحة الجريان A","Flow area A",2,"m²","0.1"],
+ ["depthZ","عمق حساب الإجهاد z","Stress depth z",6,"m","0.1"],
+ ["wtZ","عمق منسوب الماء","Water-table depth",2,"m","0.1"],
+ ["surQ","حمل سطحي q","Surface surcharge q",10,"kPa","1"]],
+consCtl:[
+ ["Hc","سمك طبقة الطين H","Clay layer thickness H",4,"m","0.1"],
+ ["e0c","نسبة الفراغات الابتدائية e0","Initial void ratio e0",0.9,"—","0.01"],
+ ["Cc","معامل الانضغاط Cc","Compression index Cc",0.32,"—","0.01"],
+ ["Cr","معامل إعادة الانضغاط Cr","Recompression index Cr",0.05,"—","0.005"],
+ ["sig0","الإجهاد الفعّال الابتدائي σ′0","Initial effective stress σ′0",80,"kPa","1"],
+ ["dSig","زيادة الإجهاد Δσ","Stress increase Δσ",60,"kPa","1"],
+ ["OCR","نسبة فرط الانضغاط OCR","Overconsolidation ratio OCR",1.5,"—","0.1"],
+ ["cv","معامل الانضغاط cv","Coefficient of consolidation cv",2,"m²/سنة·yr","0.1"],
+ ["tYr","الزمن t","Time t",0.5,"سنة/yr","0.05"]],
+shearCtl:[
+ ["cShear","التماسك c","Cohesion c",25,"kPa","1"],
+ ["phiShear","زاوية الاحتكاك φ","Friction angle φ",30,"°","0.5"],
+ ["sigN","الإجهاد العمودي σ","Normal stress σ",100,"kPa","1"],
+ ["sx","σx","σx",120,"kPa","1"],
+ ["sy","σy","σy",60,"kPa","1"],
+ ["txy","τxy","τxy",30,"kPa","1"],
+ ["sig3t","ثلاثي: σ3","Triaxial σ3",50,"kPa","1"],
+ ["devT","ثلاثي: الإجهاد المنحرف σ1−σ3","Triaxial deviator σ1−σ3",140,"kPa","1"]],
+bearCtl:[
+ ["Bf","عرض الأساس B","Footing width B",1.5,"m","0.1"],
+ ["Lf","طول الأساس L","Footing length L",2,"m","0.1"],
+ ["Df","عمق التأسيس Df","Foundation depth Df",1,"m","0.1"],
+ ["gamF","وزن التربة الحجمي γ","Soil unit weight γ",18,"kN/m³","0.1"],
+ ["cF","التماسك c","Cohesion c",20,"kPa","1"],
+ ["phiF","زاوية الاحتكاك φ","Friction angle φ",30,"°","0.5"],
+ ["fsReq","عامل الأمان المطلوب","Required factor of safety",3,"—","0.1"],
+ ["qApp","الضغط المطبق q","Applied pressure q",180,"kPa","1"],
+ ["Hwall","ارتفاع الجدار H","Wall height H",5,"m","0.1"],
+ ["gamE","γ الردم","Backfill γ",18,"kN/m³","0.1"],
+ ["phiE","φ الردم","Backfill φ",30,"°","0.5"],
+ ["cE","c الردم","Backfill c",5,"kPa","1"],
+ ["qSur","حمل سطحي خلف الجدار","Surcharge behind wall",10,"kPa","1"],
+ ["betaS","زاوية المنحدر β","Slope angle β",30,"°","0.5"],
+ ["zS","عمق سطح الانزلاق z","Slip depth z",3,"m","0.1"],
+ ["gamS","γ المنحدر","Slope γ",18,"kN/m³","0.1"],
+ ["cS","c المنحدر","Slope c",10,"kPa","1"],
+ ["phiS","φ المنحدر","Slope φ",28,"°","0.5"],
+ ["ruS","نسبة ضغط الماء المسامي ru","Pore-pressure ratio ru",0.25,"—","0.05"]]};
+function renderControls(){
+ for(const cid in CTLS){
+  $(cid).innerHTML=CTLS[cid].map(c=>
+   '<label class="ctl"><span data-ar="'+esc(c[1])+'" data-en="'+esc(c[2])+'">'+esc(c[1])+'</span>'+
+   '<span class="row"><input type="number" id="'+c[0]+'" value="'+c[3]+'" step="'+c[5]+'" inputmode="decimal">'+
+   '<span class="unit">'+esc(c[4])+"</span></span></label>").join("");
+ }
+ // selects appended to their modules
+ $("consCtl").insertAdjacentHTML("beforeend",
+  '<label class="ctl"><span data-ar="التصريف" data-en="Drainage">التصريف</span><select id="drainSel">'+
+  '<option value="double" data-ar="مزدوج (Hdr=H/2)" data-en="Double (Hdr=H/2)">مزدوج (Hdr=H/2)</option>'+
+  '<option value="single" data-ar="أحادي (Hdr=H)" data-en="Single (Hdr=H)">أحادي (Hdr=H)</option></select></label>');
+ $("bearCtl").insertAdjacentHTML("beforeend",
+  '<label class="ctl"><span data-ar="شكل الأساس" data-en="Footing shape">شكل الأساس</span><select id="shapeSel">'+
+  '<option value="strip" data-ar="شريطي" data-en="Strip">شريطي</option>'+
+  '<option value="square" data-ar="مربع" data-en="Square">مربع</option>'+
+  '<option value="rect" data-ar="مستطيل" data-en="Rectangular" selected>مستطيل</option>'+
+  '<option value="circular" data-ar="دائري" data-en="Circular">دائري</option></select></label>');
+}
+function readInputs(){return {
+ Gs:clamp(num("Gs",2.65),1.5,4),w:clamp(num("wPct",18),0,300)/100,e:clamp(num("eVoid",.65),.01,5),
+ LL:clamp(num("LL",45),0,300),PL:clamp(num("PL",22),0,300),clay:clamp(num("clayPct",35),0,100),
+ rhoD:clamp(num("rhoD",1.75),.3,3),rhoDmax:clamp(num("rhoDmax",1.92),.3,3),wComp:clamp(num("wComp",12),0,100)/100,
+ k:clamp(num("kPerm",1e-5),0,1),i:clamp(num("gradI",.5),0,10),A:clamp(num("areaA",2),0,1e6),
+ z:clamp(num("depthZ",6),0,1000),zw:clamp(num("wtZ",2),0,1000),surQ:clamp(num("surQ",10),0,1e5),
+ H:clamp(num("Hc",4),.01,200),e0:clamp(num("e0c",.9),.01,5),Cc:clamp(num("Cc",.32),0,3),Cr:clamp(num("Cr",.05),0,3),
+ sig0:clamp(num("sig0",80),.1,1e5),dSig:clamp(num("dSig",60),0,1e5),OCR:clamp(num("OCR",1.5),.1,50),
+ cv:clamp(num("cv",2),1e-9,1e5),t:clamp(num("tYr",.5),0,1e4),drain:$("drainSel").value,
+ c:clamp(num("cShear",25),0,1e5),phi:clamp(num("phiShear",30),0,60),sigN:clamp(num("sigN",100),0,1e6),
+ sx:clamp(num("sx",120),-1e6,1e6),sy:clamp(num("sy",60),-1e6,1e6),txy:clamp(num("txy",30),-1e6,1e6),
+ sig3:clamp(num("sig3t",50),0,1e6),dev:clamp(num("devT",140),0,1e6),
+ B:clamp(num("Bf",1.5),.05,100),Lf:clamp(num("Lf",2),.05,1000),Df:clamp(num("Df",1),0,100),
+ gamF:clamp(num("gamF",18),1,30),cF:clamp(num("cF",20),0,1e5),phiF:clamp(num("phiF",30),0,55),
+ fsReq:clamp(num("fsReq",3),.1,20),qApp:clamp(num("qApp",180),0,1e6),shape:$("shapeSel").value,
+ Hw:clamp(num("Hwall",5),.01,200),gamE:clamp(num("gamE",18),1,30),phiE:clamp(num("phiE",30),0,60),
+ cE:clamp(num("cE",5),0,1e5),qSur:clamp(num("qSur",10),0,1e5),
+ beta:clamp(num("betaS",30),.1,89),zS:clamp(num("zS",3),.01,200),gamS:clamp(num("gamS",18),1,30),
+ cS:clamp(num("cS",10),0,1e5),phiS:clamp(num("phiS",28),0,60),ru:clamp(num("ruS",.25),0,1)};}
+
+/* ---------- module solves ---------- */
+function soilSolve(o){
+ const n=o.e/(1+o.e),S=o.w*o.Gs/o.e;
+ const gd=o.Gs*GW/(1+o.e),g=gd*(1+o.w),gsat=(o.Gs+o.e)*GW/(1+o.e),gprime=gsat-GW;
+ const PI=o.LL-o.PL,LI=PI>0?(o.w*100-o.PL)/PI:null,CI=PI>0?(o.LL-o.w*100)/PI:null;
+ const aLine=.73*(o.LL-20),uLine=.9*(o.LL-8);
+ const above=PI>=aLine;
+ let uscs;
+ if(o.LL<50){uscs=(PI>7&&above)?"CL":(PI>=4&&PI<=7&&above)?"CL-ML":"ML";}
+ else{uscs=(PI>7&&above)?"CH":"MH";}
+ const activity=(o.clay>0&&PI>=0)?PI/o.clay:null;
+ const eSat=o.w*o.Gs; // e if S=100%
+ return {n,S,gd,g,gsat,gprime,PI,LI,CI,aLine,uLine,above,uscs,activity,eSat};}
+function compSolve(o,soil){
+ const RC=o.rhoDmax>0?o.rhoD/o.rhoDmax*100:null;
+ const eC=o.Gs/o.rhoD-1; // rho_w=1 Mg/m3
+ const sC=eC>0?o.wComp*o.Gs/eC:null;
+ const zavGd=o.Gs*GW/(1+o.wComp*o.Gs);
+ const gdField=o.rhoD*GW;
+ const v=o.k*o.i,vs=soil.n>0?v/soil.n:null,q=o.k*o.i*o.A;
+ const ic=(o.Gs-1)/(1+o.e),fsPipe=o.i>0?ic/o.i:null;
+ const above=Math.min(o.z,o.zw),below=Math.max(0,o.z-o.zw);
+ const sigma=o.surQ+soil.g*above+soil.gsat*below;
+ const u=GW*below,sigmaP=sigma-u;
+ return {RC,eC,sC,zavGd,gdField,v,vs,q,ic,fsPipe,sigma,u,sigmaP};}
+function uOfTv(Tv){
+ if(!(Tv>0))return 0;
+ if(Tv<0.05)return Math.min(1,Math.sqrt(4*Tv/Math.PI));
+ let sum=0;for(let m=1;m<=99;m+=2){const mm=m*Math.PI;sum+=8/(mm*mm)*Math.exp(-mm*mm*Tv/4);}
+ return clamp(1-sum,0,1);}
+function consSolve(o){
+ const sp=o.OCR*o.sig0,sf=o.sig0+o.dSig,base=o.H/(1+o.e0);
+ let sc,regime;
+ if(o.dSig<=0){sc=0;regime="none";}
+ else if(sf<=sp){sc=base*o.Cr*Math.log10(sf/o.sig0);regime="recompression";}
+ else if(o.sig0>=sp){sc=base*o.Cc*Math.log10(sf/o.sig0);regime="virgin";}
+ else{sc=base*(o.Cr*Math.log10(sp/o.sig0)+o.Cc*Math.log10(sf/sp));regime="mixed";}
+ const Hdr=o.drain==="double"?o.H/2:o.H;
+ const t90=.848*Hdr*Hdr/o.cv,t50=.197*Hdr*Hdr/o.cv;
+ const Tv=o.cv*o.t/(Hdr*Hdr);
+ const U=uOfTv(Tv);
+ return {sp,sf,sc,regime,Hdr,t90,t50,Tv,U:clamp(U,0,1),st:clamp(U,0,1)*sc};}
+function shearSolve(o){
+ const tauF=o.c+o.sigN*Math.tan(o.phi*D2R);
+ const center=(o.sx+o.sy)/2,R=Math.hypot((o.sx-o.sy)/2,o.txy);
+ const s1=center+R,s3=center-R;
+ const thetaP=.5*Math.atan2(2*o.txy,o.sx-o.sy)/D2R;
+ const p=(s1+s3)/2,qq=(s1-s3)/2;
+ const s1t=o.sig3+o.dev;
+ const sinPhi=(s1t+o.sig3)>0?(s1t-o.sig3)/(s1t+o.sig3):null;
+ const phiTri=sinPhi!==null&&sinPhi>=0&&sinPhi<1?Math.asin(sinPhi)/D2R:null;
+ return {tauF,center,R,s1,s3,thetaP,p,q:qq,s1t,phiTri,sinPhi,failAngle:45+o.phi/2};}
+function bearingFactors(phiDeg){
+ if(phiDeg<0.01)return {Nc:5.14,Nq:1,Ng:0};
+ const phi=phiDeg*D2R,tanPhi=Math.tan(phi);
+ const Nq=Math.exp(Math.PI*tanPhi)*Math.pow(Math.tan(Math.PI/4+phi/2),2);
+ const Nc=(Nq-1)/tanPhi,Ng=(Nq-1)*Math.tan(1.4*phi);
+ return {Nc,Nq,Ng};}
+function bearSolve(o){
+ const f=bearingFactors(o.phiF);
+ const Beff=o.shape==="rect"?Math.min(o.B,o.Lf):o.B;
+ const Leff=o.shape==="rect"?Math.max(o.B,o.Lf):o.Lf;
+ const swapped=o.shape==="rect"&&o.B>o.Lf;
+ const bl=o.shape==="strip"?0:o.shape==="circular"?1:o.shape==="square"?1:Beff/Leff;
+ const KpF=Math.pow(Math.tan(Math.PI/4+o.phiF*D2R/2),2);
+ // Meyerhof shape/depth factors (empirical, labelled); phi=0 forms per Meyerhof
+ const sc=1+0.2*KpF*bl;
+ const blend=clamp(o.phiF/10,0,1); // Meyerhof phi=0 forms blended in over 0-10 deg
+ const sq=1+0.1*KpF*bl*blend, sg=sq;
+ const dc=1+0.2*Math.sqrt(KpF)*(o.Df/Beff);
+ const dq=1+0.1*Math.sqrt(KpF)*(o.Df/Beff)*blend, dg=dq;
+ const qu=o.cF*f.Nc*sc*dc+o.gamF*o.Df*f.Nq*sq*dq+.5*o.gamF*Beff*f.Ng*sg*dg;
+ const qall=qu/o.fsReq,fsAct=o.qApp>0?qu/o.qApp:null;
+ const qNetUlt=qu-o.gamF*o.Df;
+ const Ka=Math.pow(Math.tan(Math.PI/4-o.phiE*D2R/2),2);
+ const Kp=Math.pow(Math.tan(Math.PI/4+o.phiE*D2R/2),2);
+ const K0=1-Math.sin(o.phiE*D2R);
+ // zero-crossing of sigma_a(z)=Ka(gamma z+q)-2c sqrt(Ka), surcharge included
+ const z0=Ka>0&&o.gamE>0?Math.max(0,(2*o.cE*Math.sqrt(Ka)-Ka*o.qSur)/(Ka*o.gamE)):0;
+ const sigA=z=>Ka*(o.gamE*z+o.qSur)-2*o.cE*Math.sqrt(Ka);
+ let Pa;
+ if(z0>=o.Hw)Pa=0;
+ else if(z0<=0)Pa=.5*Ka*o.gamE*o.Hw*o.Hw+Ka*o.qSur*o.Hw-2*o.cE*Math.sqrt(Ka)*o.Hw;
+ else Pa=.5*Math.max(0,sigA(o.Hw))*(o.Hw-z0); // integral of positive part only
+ Pa=Math.max(0,Pa);
+ const Pp=.5*Kp*o.gamE*o.Hw*o.Hw+Kp*o.qSur*o.Hw+2*o.cE*Math.sqrt(Kp)*o.Hw;
+ const beta=o.beta*D2R,u=o.ru*o.gamS*o.zS;
+ const effN=o.gamS*o.zS*Math.cos(beta)*Math.cos(beta)-u;
+ const denom=o.gamS*o.zS*Math.sin(beta)*Math.cos(beta);
+ const fsSlope=denom>0?(o.cS+Math.max(0,effN)*Math.tan(o.phiS*D2R))/denom:null;
+ const fsDry=denom>0?(o.cS+o.gamS*o.zS*Math.cos(beta)*Math.cos(beta)*Math.tan(o.phiS*D2R))/denom:null;
+ return {f,bl,sc,sq,sg,dc,dq,dg,qu,qall,fsAct,qNetUlt,Ka,Kp,K0,z0,Pa,Pp,u,effN,fsSlope,fsDry,swapped,Beff};}
+
+/* ---------- CSV ---------- */
+function parseCsvText(text){
+ text=String(text||"").replace(/^\uFEFF/,"");
+ if(text.length>200000)return {error:"tooLarge",rows:[],skipped:0};
+ const firstLine=(text.split(/\r\n|\r|\n/).find(l=>l.trim())||"");
+ const delim=firstLine.includes(";")?";":firstLine.includes("\t")?"\t":",";
+ const decComma=delim!==",";
+ const rows=[];let row=[],field="",inQ=false;
+ for(let i=0;i<text.length;i++){const ch=text[i];
+  if(inQ){if(ch==='"'){if(text[i+1]==='"'){field+='"';i++;}else inQ=false;}else field+=ch;}
+  else if(ch==='"'&&field.trim()===""){inQ=true;field="";}
+  else if(ch===delim){row.push(field);field="";}
+  else if(ch==="\n"||ch==="\r"){if(ch==="\r"&&text[i+1]==="\n")i++;row.push(field);field="";rows.push(row);row=[];}
+  else field+=ch;}
+ row.push(field);rows.push(row);
+ const clean=rows.map(r=>r.map(c=>{let v=c.trim();if(decComma&&/^-?\d+,\d+$/.test(v))v=v.replace(",",".");return v;})).filter(r=>r.some(c=>c!==""));
+ return {rows:clean,skipped:0};}
+function analyzeCsv(text,label){
+ const p=parseCsvText(text);
+ if(p.error)return {ok:false,label,msg:{ar:"النص أكبر من 200 ألف حرف — قسّمه.",en:"Text exceeds 200k characters — split it."}};
+ if(!p.rows.length)return {ok:false,label,msg:{ar:"لا بيانات. الصق CSV بترويسة sigma_kpa,tau_kpa أو w_pct,rho_d.",en:"No data. Paste CSV headed sigma_kpa,tau_kpa or w_pct,rho_d."}};
+ const head=p.rows[0].map(c=>c.toLowerCase());
+ const isNum=c=>c!==""&&Number.isFinite(Number(c));
+ let type=null,xi=0,yi=1,start=0;
+ if(!(isNum(head[0])&&isNum(head[1]))){
+  start=1;
+  const colRoles=head.map(h=>{
+   const roles=[];
+   if(/sigma/.test(h))roles.push("sigma");
+   if(/tau/.test(h))roles.push("tau");
+   if(/w_pct|water/.test(h))roles.push("w");
+   if(/rho/.test(h))roles.push("rho");
+   return roles;});
+  const recognisedCols=colRoles.filter(r=>r.length>0);
+  const sigI=colRoles.findIndex(r=>r[0]==="sigma"),tauI=colRoles.findIndex(r=>r[0]==="tau");
+  const wI=colRoles.findIndex(r=>r[0]==="w"),rhoI=colRoles.findIndex(r=>r[0]==="rho");
+  const shearPair=sigI>=0&&tauI>=0,proctorPair=wI>=0&&rhoI>=0;
+  if(shearPair===proctorPair||recognisedCols.length!==2||recognisedCols.some(r=>r.length!==1))
+   return {ok:false,label,msg:{ar:"ترويسة غير صالحة: يلزم زوج واحد فقط sigma_kpa,tau_kpa أو w_pct,rho_d بلا أعمدة معروفة إضافية.",en:"Invalid header: exactly one pair sigma_kpa,tau_kpa or w_pct,rho_d with no extra recognised columns."}};
+  type=shearPair?"shear":"proctor";
+  xi=shearPair?sigI:wI;yi=shearPair?tauI:rhoI;
+ }else{
+  return {ok:false,label,msg:{ar:"يلزم سطر ترويسة: sigma_kpa,tau_kpa للقص أو w_pct,rho_d لبروكتور.",en:"A header row is required: sigma_kpa,tau_kpa for shear or w_pct,rho_d for Proctor."}};
+ }
+ if(!type)return {ok:false,label,msg:{ar:"ترويسة غير معروفة. استخدم sigma_kpa,tau_kpa أو w_pct,rho_d.",en:"Unrecognised header. Use sigma_kpa,tau_kpa or w_pct,rho_d."}};
+ const pts=[];let skipped=0,truncated=0;
+ for(let i=start;i<p.rows.length;i++){
+  if(pts.length>=5000){truncated++;continue;}
+  const r=p.rows[i];if(r.length<=Math.max(xi,yi)){skipped++;continue;}
+  if(r[xi]===""||r[yi]===""){skipped++;continue;}
+  const x=Number(r[xi]),y=Number(r[yi]);
+  if(!Number.isFinite(x)||!Number.isFinite(y)){skipped++;continue;}
+  if(type==="shear"&&(x<0||y<0||x>1e6||y>1e6)){skipped++;continue;}
+  if(type==="proctor"&&(x<0||x>100||y<=0||y>3.5)){skipped++;continue;}
+  pts.push([x,y]);}
+ if(pts.length<3)return {ok:false,label,type,skipped,msg:{ar:"يلزم 3 صفوف صالحة على الأقل. الصالحة: "+pts.length,en:"At least 3 valid rows required. Valid: "+pts.length}};
+ if(type==="shear"){
+  const n=pts.length,mx=pts.reduce((a,p2)=>a+p2[0],0)/n,my=pts.reduce((a,p2)=>a+p2[1],0)/n;
+  let sxx=0,sxy=0,syy=0;
+  pts.forEach(p2=>{sxx+=(p2[0]-mx)**2;sxy+=(p2[0]-mx)*(p2[1]-my);syy+=(p2[1]-my)**2;});
+  if(sxx<=0)return {ok:false,label,type,skipped,msg:{ar:"كل قيم σ متساوية — لا انحدار.",en:"All σ values equal — no regression."}};
+  const slope=sxy/sxx,intercept=my-slope*mx;
+  const r2=syy>0?clamp(sxy*sxy/(sxx*syy),0,1):null;
+  let sse=0;const resid=pts.map(p2=>{const pred=intercept+slope*p2[0];sse+=(p2[1]-pred)**2;return [p2[0],p2[1],pred,p2[1]-pred];});
+  const phiDeg=Math.atan(slope)/D2R;
+  if(!Number.isFinite(slope)||!Number.isFinite(intercept))return {ok:false,label,type,skipped,msg:{ar:"بيانات متطرفة عددياً.",en:"Numerically extreme data."}};
+  return {ok:true,label,type,skipped,truncated,n,pts,c:intercept,phi:phiDeg,slope,r2,rmse:Math.sqrt(sse/n),resid};
+ }
+ // proctor quadratic y=a x^2+b x+c via normal equations
+ const n=pts.length;let sx=0,sx2=0,sx3=0,sx4=0,sy=0,sxy=0,sx2y=0;
+ pts.forEach(p2=>{const x=p2[0],y=p2[1];sx+=x;sx2+=x*x;sx3+=x**3;sx4+=x**4;sy+=y;sxy+=x*y;sx2y+=x*x*y;});
+ const M=[[sx4,sx3,sx2,sx2y],[sx3,sx2,sx,sxy],[sx2,sx,n,sy]];
+ for(let col=0;col<3;col++){let piv=col;for(let r=col+1;r<3;r++)if(Math.abs(M[r][col])>Math.abs(M[piv][col]))piv=r;
+  if(Math.abs(M[piv][col])<1e-12)return {ok:false,label,type,skipped,msg:{ar:"ملاءمة منحلّة (قيم w مكررة؟).",en:"Degenerate fit (repeated w values?)."}};
+  const tmp=M[col];M[col]=M[piv];M[piv]=tmp;
+  for(let r=0;r<3;r++){if(r===col)continue;const f=M[r][col]/M[col][col];for(let cc=col;cc<4;cc++)M[r][cc]-=f*M[col][cc];}}
+ const a=M[0][3]/M[0][0],b=M[1][3]/M[1][1],c0=M[2][3]/M[2][2];
+ if(![a,b,c0].every(Number.isFinite))return {ok:false,label,type,skipped,msg:{ar:"بيانات متطرفة عددياً.",en:"Numerically extreme data."}};
+ const xs=pts.map(p2=>p2[0]),xmin=Math.min(...xs),xmax=Math.max(...xs);
+ const wOpt=a<-1e-7?-b/(2*a):null;
+ const rhoMax=wOpt!==null?a*wOpt*wOpt+b*wOpt+c0:null;
+ const my=sy/n;let sse=0,sst=0;
+ const resid=pts.map(p2=>{const pred=a*p2[0]*p2[0]+b*p2[0]+c0;sse+=(p2[1]-pred)**2;sst+=(p2[1]-my)**2;return [p2[0],p2[1],pred,p2[1]-pred];});
+ const r2=sst>0?clamp(1-sse/sst,0,1):null;
+ return {ok:true,label,type,skipped,truncated,n,pts,a,b,c0,wOpt,rhoMax,xmin,xmax,r2,rmse:Math.sqrt(sse/n),resid};}
+
+/* ---------- plotting ---------- */
+function drawPlot(canvas,series,opts){
+ const ctx=canvas.getContext("2d"),W=canvas.width,H=canvas.height;
+ ctx.clearRect(0,0,W,H);
+ let xmin=opts.xmin,xmax=opts.xmax,ymin=opts.ymin,ymax=opts.ymax;
+ if(xmin===undefined){xmin=Infinity;xmax=-Infinity;ymin=Infinity;ymax=-Infinity;
+  series.forEach(s=>s.pts.forEach(p=>{if(Number.isFinite(p[0])&&Number.isFinite(p[1])){xmin=Math.min(xmin,p[0]);xmax=Math.max(xmax,p[0]);ymin=Math.min(ymin,p[1]);ymax=Math.max(ymax,p[1]);}}));
+  if(!Number.isFinite(xmin)){xmin=0;xmax=1;ymin=0;ymax=1;}
+  if(xmax===xmin)xmax=xmin+1;if(ymax===ymin)ymax=ymin+1;
+  const px=(xmax-xmin)*.05,py=(ymax-ymin)*.08;xmin-=px;xmax+=px;ymin-=py;ymax+=py;}
+ const Lft=132,Rgt=26,Top=18,Bot=86;
+ if(opts.equalAspect){
+  const sx=(W-Lft-Rgt)/(xmax-xmin),sy=(H-Top-Bot)/(ymax-ymin),sc2=Math.min(sx,sy);
+  const cxm=(xmin+xmax)/2,cym=(ymin+ymax)/2;
+  xmin=cxm-(W-Lft-Rgt)/sc2/2;xmax=cxm+(W-Lft-Rgt)/sc2/2;
+  ymin=cym-(H-Top-Bot)/sc2/2;ymax=cym+(H-Top-Bot)/sc2/2;}
+ const X=v=>Lft+(v-xmin)/(xmax-xmin)*(W-Lft-Rgt);
+ const Y=opts.invertY?v=>Top+(v-ymin)/(ymax-ymin)*(H-Top-Bot)
+                      :v=>H-Bot-(v-ymin)/(ymax-ymin)*(H-Top-Bot);
+ const tickFmt=(v,range)=>Math.abs(v)>=10000?Number(v).toExponential(1):fmt(v,range<0.01?4:range<0.1?3:range<10?2:range<100?1:0);
+ ctx.strokeStyle="rgba(56,225,255,.35)";ctx.fillStyle="#9db8d8";ctx.font="34px system-ui";ctx.lineWidth=1;
+ for(let i=0;i<=4;i++){const xv=xmin+(xmax-xmin)*i/4,yv=ymin+(ymax-ymin)*i/4;
+  ctx.beginPath();ctx.moveTo(X(xv),Top);ctx.lineTo(X(xv),H-Bot);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(Lft,Y(yv));ctx.lineTo(W-Rgt,Y(yv));ctx.stroke();
+  ctx.textAlign="center";ctx.fillText(tickFmt(xv,xmax-xmin),X(xv),H-Bot+38);
+  ctx.textAlign="right";ctx.fillText(tickFmt(yv,ymax-ymin),Lft-10,Y(yv)+10);}
+ ctx.textAlign="center";ctx.fillStyle="#eaf4ff";ctx.fillText(opts.xlabel||"", (Lft+W-Rgt)/2,H-10);
+ ctx.save();ctx.translate(30,(Top+H-Bot)/2);ctx.rotate(-Math.PI/2);ctx.fillText(opts.ylabel||"",0,0);ctx.restore();
+ const cols=["#34ffb2","#38e1ff","#8a7dff","#ff5ea8","#ffd166"];
+ let legendIdx=0;
+ series.forEach((s,si)=>{
+  ctx.strokeStyle=s.color||cols[si%cols.length];ctx.fillStyle=s.color||cols[si%cols.length];ctx.lineWidth=3;
+  if(s.points){s.pts.forEach(p=>{if(Number.isFinite(p[0])&&Number.isFinite(p[1])){ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),8,0,7);ctx.fill();}});}
+  else{ctx.beginPath();let started=false;
+   s.pts.forEach(p=>{if(!Number.isFinite(p[0])||!Number.isFinite(p[1])){started=false;return;}
+    const cx=clamp(X(p[0]),Lft,W-Rgt),cy=clamp(Y(p[1]),Top,H-Bot);
+    if(!started){ctx.moveTo(cx,cy);started=true;}else ctx.lineTo(cx,cy);});
+   ctx.stroke();}
+  if(s.label&&s.pts.some(p=>Number.isFinite(p[0])&&Number.isFinite(p[1]))){
+   ctx.font="30px system-ui";
+   if(opts.legendRight){ctx.textAlign="right";ctx.fillText(s.label,W-Rgt-10,Top+34+legendIdx*38);}
+   else{ctx.textAlign="left";ctx.fillText(s.label,Lft+12,Top+34+legendIdx*38);}
+   legendIdx++;}});}
+
+/* ---------- compute & render ---------- */
+function compute(){
+ const o=readInputs();
+ const soil=soilSolve(o),comp=compSolve(o,soil),cons=consSolve(o),shear=shearSolve(o),bear=bearSolve(o);
+ state={o,soil,comp,cons,shear,bear};
+ // dashboard 14
+ const kpis=[
+  [L("رمز USCS (ناعم، مبسط)","USCS symbol (fine, simplified)"),soil.uscs,"",L("من LL/PI وخط A","from LL/PI & A-line")],
+  [L("درجة التشبع S","Degree of saturation S"),fmt(soil.S*100,1),soil.S>1.0001?"bad":soil.S>.95?"warn":"","%"],
+  [L("الوزن الحجمي الجاف γd","Dry unit weight γd"),fmt(soil.gd,2),"","kN/m³"],
+  [L("مؤشر اللدونة PI","Plasticity index PI"),fmt(soil.PI,1),soil.PI<0?"bad":"","%"],
+  [L("الدمك النسبي RC","Relative compaction RC"),fmt(comp.RC,1),comp.RC!==null&&comp.RC<90?"warn":"","%"],
+  [L("عامل أمان الأنابيب","Piping factor of safety"),fmt(comp.fsPipe,2),comp.fsPipe!==null&&comp.fsPipe<1?"bad":comp.fsPipe!==null&&comp.fsPipe<2?"warn":"","ic / i"],
+  [L("الإجهاد الفعّال σ′ عند z","Effective stress σ′ at z"),fmt(comp.sigmaP,1),"","kPa"],
+  [L("هبوط الانضغاط sc","Consolidation settlement sc"),fmt(cons.sc*1000,1),"","mm"],
+  [L("زمن 90٪ انضغاط t90","Time to 90% consolidation t90"),fmt(cons.t90,2),"",L("سنة","yr")],
+  [L("درجة الانضغاط U(t)","Degree of consolidation U(t)"),fmt(cons.U*100,1),"","%"],
+  [L("مقاومة القص τf","Shear strength τf"),fmt(shear.tauF,1),"","kPa"],
+  [L("قدرة التحمل القصوى qu","Ultimate bearing capacity qu"),fmt(bear.qu,0),"","kPa"],
+  [L("عامل أمان الأساس الفعلي","Actual footing FS"),fmt(bear.fsAct,2),bear.fsAct!==null&&bear.fsAct<1?"bad":bear.fsAct!==null&&bear.fsAct<o.fsReq?"warn":"","qu / q"],
+  [L("عامل أمان المنحدر","Slope factor of safety"),fmt(bear.fsSlope,2),bear.fsSlope!==null&&bear.fsSlope<1?"bad":bear.fsSlope!==null&&bear.fsSlope<1.25?"warn":"",L("منحدر لانهائي","infinite slope")]];
+ $("kpis").innerHTML=kpiHtml(kpis);
+ // soil
+ $("soilOut").innerHTML=tableHtml([
+  [L("المسامية n","Porosity n"),fmt(soil.n*100,1)+" %"],
+  [L("درجة التشبع S=w·Gs/e","Saturation S=w·Gs/e"),fmt(soil.S*100,1)+" %"],
+  [L("e عند تشبع كامل (w·Gs)","e at full saturation (w·Gs)"),fmt(soil.eSat,3)],
+  ["γd",fmt(soil.gd,2)+" kN/m³"],["γ ("+L("رطب","moist")+")",fmt(soil.g,2)+" kN/m³"],
+  ["γsat",fmt(soil.gsat,2)+" kN/m³"],["γ′ ("+L("مغمور","submerged")+")",fmt(soil.gprime,2)+" kN/m³"],
+  [L("مؤشر اللدونة PI=LL−PL","Plasticity index PI=LL−PL"),fmt(soil.PI,1)+" %"],
+  [L("مؤشر السيولة LI","Liquidity index LI"),fmt(soil.LI,2)],
+  [L("مؤشر القوام CI","Consistency index CI"),fmt(soil.CI,2)],
+  [L("PI على خط A عند LL","A-line PI at this LL"),fmt(soil.aLine,1)+" %"],
+  [L("الموقع من خط A","Position vs A-line"),soil.above?L("فوق الخط (طيني)","Above (clay-like)"):L("تحت الخط (غريني)","Below (silt-like)")],
+  [L("رمز USCS ناعم مبسط","Simplified fine-grained USCS"),soil.uscs],
+  [L("نشاط الطين A=PI/clay%","Clay activity A=PI/clay%"),fmt(soil.activity,2)]]);
+ const sw=[];
+ if(soil.S>1.0001)sw.push([L("S>100٪ مستحيل فيزيائياً: مدخلات w/Gs/e غير متسقة — راجع القياسات.","S>100% is physically impossible: w/Gs/e inputs are inconsistent — check measurements."),"bad"]);
+ if(soil.PI<0)sw.push([L("PI سالب: PL أكبر من LL — خطأ إدخال أو تربة غير لدنة.","Negative PI: PL exceeds LL — input error or non-plastic soil."),"bad"]);
+ if(soil.PI>=0&&soil.PI<4)sw.push([L("PI<4: لدونة شبه معدومة.","PI<4: essentially non-plastic."),"warn"]);
+ if(soil.LI!==null&&soil.LI>1)sw.push([L("LI>1: محتوى الماء فوق حد السيولة — سلوك سائل.","LI>1: water content above liquid limit — liquid-like behaviour."),"warn"]);
+ if(soil.PI>soil.uLine)sw.push([L("النقطة فوق خط U: غالباً خطأ فحص حدود أتربرغ.","Point above U-line: usually an Atterberg test error."),"warn"]);
+ $("soilWarn").innerHTML=warnHtml(sw);
+ const plastX=Math.max(100,o.LL*1.1),plastY=Math.max(60,soil.PI*1.2);
+ const aPts=[],uPts=[];
+ for(let ll=0;ll<=plastX;ll+=2){
+  const ya=Math.max(0,.73*(ll-20)),yu=Math.max(0,.9*(ll-8));
+  if(ya<=plastY)aPts.push([ll,ya]);else if(aPts.length&&aPts[aPts.length-1][1]<plastY)aPts.push([20+plastY/.73,plastY]);
+  if(yu<=plastY)uPts.push([ll,yu]);else if(uPts.length&&uPts[uPts.length-1][1]<plastY)uPts.push([8+plastY/.9,plastY]);}
+ drawPlot($("soilCanvas"),[
+  {pts:aPts,color:"#34ffb2",label:L("خط A","A-line")},
+  {pts:uPts,color:"#8a7dff",label:L("خط U","U-line")},
+  {pts:[[50,0],[50,plastY]],color:"#ffd166",label:"LL=50"},
+  {pts:[[o.LL,Math.max(0,soil.PI)]],points:true,color:"#ff5ea8",label:soil.uscs}],
+  {xmin:0,xmax:plastX,ymin:0,ymax:plastY,xlabel:"LL (%)",ylabel:"PI (%)"});
+ // compaction
+ $("compOut").innerHTML=tableHtml([
+  [L("الدمك النسبي RC","Relative compaction RC"),fmt(comp.RC,1)+" %"],
+  [L("نسبة فراغات عند الدمك e","Void ratio at compaction e"),fmt(comp.eC,3)],
+  [L("التشبع عند الدمك","Saturation at compaction"),comp.sC===null?"—":fmt(comp.sC*100,1)+" %"],
+  [L("γd ميداني / γd عند ZAV","Field γd / ZAV γd"),fmt(comp.gdField,2)+" / "+fmt(comp.zavGd,2)+" kN/m³"],
+  [L("سرعة دارسي v=k·i","Darcy velocity v=k·i"),fmt(comp.v,3)+" m/s"],
+  [L("سرعة التسرب vs=v/n","Seepage velocity vs=v/n"),fmt(comp.vs,3)+" m/s"],
+  [L("التصريف q=k·i·A","Discharge q=k·i·A"),fmt(comp.q,3)+" m³/s ("+fmt(comp.q*86400,1)+" m³/"+L("يوم","day")+")"],
+  [L("التدرج الحرج ic","Critical gradient ic"),fmt(comp.ic,3)],
+  [L("عامل أمان الأنابيب ic/i","Piping FS ic/i"),fmt(comp.fsPipe,2)],
+  [L("إجهاد كلي σ عند z","Total stress σ at z"),fmt(comp.sigma,1)+" kPa"],
+  [L("ضغط ماء مسامي u","Pore pressure u"),fmt(comp.u,1)+" kPa"],
+  [L("إجهاد فعّال σ′=σ−u","Effective stress σ′=σ−u"),fmt(comp.sigmaP,1)+" kPa"]]);
+ const cw=[];
+ if(comp.eC<=0||comp.gdField>comp.zavGd*1.0001)cw.push([L("نقطة الدمك فوق منحنى ZAV أو e≤0: حالة مستحيلة فيزيائياً — راجع ρd وw وGs.","Compaction point above ZAV curve or e≤0: physically impossible — check ρd, w, Gs."),"bad"]);
+ else if(comp.sC!==null&&comp.sC>1.0001)cw.push([L("تشبع الدمك >100٪: نقطة فوق منحنى ZAV — مستحيلة، راجع ρd وw وGs.","Compaction saturation >100%: point above ZAV curve — impossible; check ρd, w, Gs."),"bad"]);
+ if(comp.RC!==null&&comp.RC>100)cw.push([L("RC>100٪: الكثافة الميدانية فوق القصوى المخبرية — ممكن بجهد دمك أعلى، تحقق من المرجع.","RC>100%: field density above lab maximum — possible with higher effort; verify reference."),"warn"]);
+ if(comp.fsPipe!==null&&comp.fsPipe<1)cw.push([L("عامل أمان الأنابيب <1: تدرج صاعد يرفع التربة (غليان/أنابيب).","Piping FS<1: upward gradient lifts the soil (boiling/piping)."),"bad"]);
+ else if(comp.fsPipe!==null&&comp.fsPipe<2)cw.push([L("عامل أمان الأنابيب منخفض (<2) — حذر.","Low piping FS (<2) — caution."),"warn"]);
+ if(o.zw>=o.z)cw.push([L("منسوب الماء عند عمق الحساب أو أسفله: u=0 هنا.","Water table at or below calculation depth: u=0 here."),"ok"]);
+ $("compWarn").innerHTML=warnHtml(cw);
+ const zav=[],sat90=[];for(let wp=0;wp<=Math.max(30,o.wComp*110);wp+=1){const w2=wp/100;zav.push([wp,o.Gs*GW/(1+w2*o.Gs)]);sat90.push([wp,o.Gs*GW/(1+w2*o.Gs/.9)]);}
+ drawPlot($("compCanvas"),[
+  {pts:zav,color:"#34ffb2",label:"ZAV (S=100%)"},
+  {pts:sat90,color:"#38e1ff",label:"S=90%"},
+  {pts:[[o.wComp*100,comp.gdField]],points:true,color:"#ff5ea8",label:L("ميداني","field")}],
+  {xlabel:"w (%)",ylabel:"γd (kN/m³)",legendRight:true});
+ // consolidation
+ const regimeTxt={none:L("لا زيادة إجهاد","no stress increase"),recompression:L("إعادة انضغاط فقط (Cr)","recompression only (Cr)"),virgin:L("انضغاط بكر (Cc)","virgin compression (Cc)"),mixed:L("مختلط Cr ثم Cc عند σ′p","mixed Cr then Cc at σ′p")}[cons.regime];
+ $("consOut").innerHTML=tableHtml([
+  [L("إجهاد ما قبل الانضغاط σ′p=OCR·σ′0","Preconsolidation σ′p=OCR·σ′0"),fmt(cons.sp,1)+" kPa"],
+  [L("الإجهاد النهائي σ′0+Δσ","Final stress σ′0+Δσ"),fmt(cons.sf,1)+" kPa"],
+  [L("نظام الانضغاط","Compression regime"),regimeTxt],
+  [L("هبوط الانضغاط الأولي sc","Primary consolidation settlement sc"),fmt(cons.sc*1000,1)+" mm ("+fmt(cons.sc,3)+" m)"],
+  [L("طول التصريف Hdr","Drainage path Hdr"),fmt(cons.Hdr,2)+" m"],
+  ["t50",fmt(cons.t50,3)+" "+L("سنة","yr")],["t90",fmt(cons.t90,3)+" "+L("سنة","yr")],
+  [L("عامل الزمن Tv عند t","Time factor Tv at t"),fmt(cons.Tv,4)],
+  [L("درجة الانضغاط U(t) (تقريب موسوم)","Degree of consolidation U(t) (labelled approx)"),fmt(cons.U*100,1)+" %"],
+  [L("الهبوط عند t","Settlement at t"),fmt(cons.st*1000,1)+" mm"]]);
+ const ow=[];
+ if(o.OCR<1)ow.push([L("OCR<1: تربة ناقصة الانضغاط (ما تزال تنضغط تحت وزنها) — غير معتاد، تحقق.","OCR<1: underconsolidated soil (still consolidating under self-weight) — unusual; verify."),"warn"]);
+ if(o.Cr>o.Cc)ow.push([L("Cr>Cc غير معتاد فيزيائياً (عادة Cr≈Cc/5 إلى Cc/10).","Cr>Cc is physically unusual (typically Cr≈Cc/5 to Cc/10)."),"warn"]);
+ if(cons.sc>0.1*o.H)ow.push([L("هبوط >10٪ من سمك الطبقة: نظرية الانفعال الصغير تتدهور — تقدير تقريبي.","Settlement >10% of layer thickness: small-strain theory degrades — rough estimate."),"warn"]);
+ $("consWarn").innerHTML=warnHtml(ow);
+ const uPts2=[];for(let lt=-4;lt<=3.01;lt+=.1){const tt=Math.pow(10,lt);
+  uPts2.push([lt,uOfTv(o.cv*tt/(cons.Hdr*cons.Hdr))*100]);}
+ drawPlot($("consCanvas"),[
+  {pts:uPts2,color:"#34ffb2",label:"U(t)"},
+  {pts:o.t>0?[[Math.log10(o.t),cons.U*100]]:[],points:true,color:"#ff5ea8",label:"t"}],
+  {xlabel:"log10 t ("+L("سنة","yr")+")",ylabel:"U (%)"});
+ // shear
+ $("shearOut").innerHTML=tableHtml([
+  [L("مقاومة القص τf=c+σ·tanφ","Shear strength τf=c+σ·tanφ"),fmt(shear.tauF,1)+" kPa"],
+  ["σ1 / σ3",fmt(shear.s1,1)+" / "+fmt(shear.s3,1)+" kPa"],
+  [L("مركز الدائرة / نصف قطرها","Circle centre / radius"),fmt(shear.center,1)+" / "+fmt(shear.R,1)+" kPa"],
+  [L("قص أقصى τmax=R","Maximum shear τmax=R"),fmt(shear.R,1)+" kPa"],
+  [L("اتجاه σ1 الرئيسي θp","Principal direction θp"),fmt(shear.thetaP,1)+"°"],
+  ["p=(σ1+σ3)/2 · q=(σ1−σ3)/2",fmt(shear.p,1)+" · "+fmt(shear.q,1)+" kPa"],
+  [L("ثلاثي: σ1=σ3+منحرف","Triaxial σ1=σ3+deviator"),fmt(shear.s1t,1)+" kPa"],
+  [L("φ ثلاثي بافتراض c=0 (موسوم)","Triaxial φ assuming c=0 (labelled)"),shear.phiTri===null?"—":fmt(shear.phiTri,1)+"°"],
+  [L("زاوية مستوى الفشل 45+φ/2","Failure-plane angle 45+φ/2"),fmt(shear.failAngle,1)+"°"]]);
+ const hw=[];
+ if(shear.s3<0)hw.push([L("σ3 سالب: شد — التربة لا تتحمل شداً يُذكر، الدائرة تعبر منطقة الشد.","Negative σ3: tension — soil carries negligible tension; circle enters tension zone."),"warn"]);
+ if(shear.sinPhi!==null&&shear.sinPhi>=1)hw.push([L("σ3=0 مع منحرف موجب وc=0 يعني φ=90° — مستحيل؛ يوجد تماسك فعلي أو خطأ بيانات.","σ3=0 with positive deviator and c=0 implies φ=90° — impossible; real cohesion or data error."),"bad"]);
+ if(shear.phiTri!==null&&shear.phiTri>45)hw.push([L("φ ثلاثي >45° بافتراض c=0: غالباً يوجد تماسك فعلي أو خطأ بيانات.","Triaxial φ>45° under c=0: real cohesion or data error is likely."),"warn"]);
+ $("shearWarn").innerHTML=warnHtml(hw);
+ const circ=[];for(let a=0;a<=360;a+=4){const r=a*D2R;circ.push([shear.center+shear.R*Math.cos(r),shear.R*Math.sin(r)]);}
+ const envMax=Math.max(shear.s1,o.sigN)*1.15+10;
+ drawPlot($("shearCanvas"),[
+  {pts:circ,color:"#38e1ff",label:L("موهر","Mohr")},
+  {pts:[[0,o.c],[envMax,o.c+envMax*Math.tan(o.phi*D2R)]],color:"#34ffb2",label:"τ=c+σ·tanφ"},
+  {pts:[[shear.center,0]],points:true,color:"#38e1ff"},
+  {pts:[[o.sigN,shear.tauF]],points:true,color:"#ff5ea8",label:"τf"}],
+  {xlabel:"σ (kPa)",ylabel:"τ (kPa)",equalAspect:true,legendRight:true});
+ // bearing
+ $("bearOut").innerHTML=tableHtml([
+  ["Nc / Nq / Nγ",fmt(bear.f.Nc,2)+" / "+fmt(bear.f.Nq,2)+" / "+fmt(bear.f.Ng,2)],
+  [L("عوامل شكل sc/sq/sγ (مايرهوف)","Shape factors sc/sq/sγ (Meyerhof)"),fmt(bear.sc,3)+" / "+fmt(bear.sq,3)+" / "+fmt(bear.sg,3)],
+  [L("عوامل عمق dc/dq/dγ (مايرهوف)","Depth factors dc/dq/dγ (Meyerhof)"),fmt(bear.dc,3)+" / "+fmt(bear.dq,3)+" / "+fmt(bear.dg,3)],
+  [L("قدرة التحمل القصوى qu","Ultimate bearing capacity qu"),fmt(bear.qu,1)+" kPa"],
+  [L("قدرة صافية قصوى qu−γDf","Net ultimate qu−γDf"),fmt(bear.qNetUlt,1)+" kPa"],
+  [L("ضغط مسموح qall=qu/FS","Allowable qall=qu/FS"),fmt(bear.qall,1)+" kPa"],
+  [L("عامل أمان فعلي qu/q","Actual FS qu/q"),fmt(bear.fsAct,2)],
+  ["Ka / Kp / K0",fmt(bear.Ka,3)+" / "+fmt(bear.Kp,3)+" / "+fmt(bear.K0,3)],
+  [L("عمق شق الشد z0","Tension-crack depth z0"),fmt(bear.z0,2)+" m"],
+  [L("دفع فعّال Pa (رانكين)","Active thrust Pa (Rankine)"),fmt(bear.Pa,1)+" kN/m"],
+  [L("دفع مقاوم Pp (رانكين)","Passive thrust Pp (Rankine)"),fmt(bear.Pp,1)+" kN/m"],
+  [L("ضغط مسامي عند الانزلاق u","Pore pressure at slip u"),fmt(bear.u,1)+" kPa"],
+  [L("عامل أمان المنحدر (ru)","Slope FS (with ru)"),fmt(bear.fsSlope,2)],
+  [L("عامل أمان المنحدر جافاً","Slope FS (dry)"),fmt(bear.fsDry,2)]]);
+ const bw=[];
+ if(bear.fsAct!==null&&bear.fsAct<1)bw.push([L("عامل أمان الأساس <1: الضغط المطبق فوق القدرة القصوى — فشل قص.","Footing FS<1: applied pressure exceeds ultimate capacity — shear failure."),"bad"]);
+ else if(bear.fsAct!==null&&bear.fsAct<o.fsReq)bw.push([L("عامل أمان الأساس دون المطلوب.","Footing FS below required."),"warn"]);
+ if(bear.z0>0&&bear.z0<o.Hw)bw.push([L("شق شد بعمق z0: قد يمتلئ بالماء فيزيد الدفع — Pa هنا تكامل الجزء الموجب فقط من التوزيع.","Tension crack of depth z0: may fill with water and raise thrust — Pa here integrates only the positive part of the distribution."),"warn"]);
+ if(bear.z0>=o.Hw)bw.push([L("z0 ≥ H: لا دفع فعّال نظرياً بلا شق ماء — لا تعتمد عليه تصميمياً.","z0 ≥ H: theoretically no active thrust without water-filled crack — do not rely on it in design."),"warn"]);
+ if(bear.fsSlope!==null&&bear.fsSlope<1)bw.push([L("عامل أمان المنحدر <1: انزلاق متوقع بهذه المدخلات.","Slope FS<1: sliding expected with these inputs."),"bad"]);
+ else if(bear.fsSlope!==null&&bear.fsSlope<1.25)bw.push([L("عامل أمان المنحدر هامشي (<1.25).","Marginal slope FS (<1.25)."),"warn"]);
+ if(bear.swapped)bw.push([L("B>L: عومل العرض الأصغر كـ B والأكبر كـ L تلقائياً.","B>L: smaller side treated as B and larger as L automatically."),"warn"]);
+ if(bear.effN<0)bw.push([L("ru أكبر من cos²β: ضغط الماء يتجاوز الإجهاد العمودي الكلي — حد الاحتكاك صُفّر في FS.","ru exceeds cos²β: pore pressure exceeds total normal stress — friction term floored at zero in FS."),"bad"]);
+ if(o.Df>bear.Beff)bw.push([L("Df>B: أساس عميق نسبياً — عوامل العمق تقريبية وقد يلزم نموذج خوازيق/أعمق.","Df>B: relatively deep foundation — depth factors approximate; a deep/pile model may be needed."),"warn"]);
+ $("bearWarn").innerHTML=warnHtml(bw);
+ const paPts=[];for(let zz=0;zz<=o.Hw+.001;zz+=o.Hw/40){paPts.push([Math.max(0,bear.Ka*(o.gamE*zz+o.qSur)-2*o.cE*Math.sqrt(bear.Ka)),zz]);}
+ drawPlot($("bearCanvas"),[{pts:paPts,color:"#34ffb2",label:"σa(z)"}],
+  {xlabel:"σa (kPa)",ylabel:"z (m)",invertY:true,legendRight:true});
+ renderCsv();
+}
+function renderCsv(){
+ const out=$("csvOut"),warn=$("csvWarn");
+ if(!csvState){out.innerHTML="";warn.innerHTML="";return;}
+ const c=csvState;
+ if(!c.ok){out.innerHTML="";warn.innerHTML=warnHtml([[isAr()?c.msg.ar:c.msg.en,"bad"]]);return;}
+ const labelTxt=c.label==="synthetic"?L("عيّنة اصطناعية تعليمية موسومة","labelled synthetic teaching sample"):L("بيانات مستخدم","user data");
+ let rows;
+ if(c.type==="shear"){
+  rows=[[L("النوع","Type"),L("قص مباشر","Direct shear")+" · "+labelTxt],
+   [L("نقاط صالحة / متخطاة","Valid / skipped rows"),c.n+" / "+c.skipped],
+   [L("التماسك c (تقاطع)","Cohesion c (intercept)"),fmt(c.c,2)+" kPa"],
+   [L("زاوية الاحتكاك φ=atan(ميل)","Friction angle φ=atan(slope)"),fmt(c.phi,2)+"°"],
+   ["R²",fmt(c.r2,4)],[L("جذر متوسط مربع البواقي","Residual RMSE"),fmt(c.rmse,2)+" kPa"]];
+ }else{
+  rows=[[L("النوع","Type"),L("بروكتور","Proctor")+" · "+labelTxt],
+   [L("نقاط صالحة / متخطاة","Valid / skipped rows"),c.n+" / "+c.skipped],
+   [L("معاملات القطع a/b/c","Quadratic a/b/c"),fmt(c.a,5)+" / "+fmt(c.b,4)+" / "+fmt(c.c0,4)],
+   [L("w الأمثل","Optimum w"),c.wOpt===null?"—":fmt(c.wOpt,2)+" %"],
+   [L("ρd القصوى عند الأمثل","Max ρd at optimum"),c.rhoMax===null?"—":fmt(c.rhoMax,3)+" Mg/m³"],
+   ["R²",fmt(c.r2,4)],[L("جذر متوسط مربع البواقي","Residual RMSE"),fmt(c.rmse,4)+" Mg/m³"]];
+ }
+ let html=tableHtml(rows);
+ const head=c.type==="shear"?["σ","τ",L("متوقع","pred"),L("باقٍ","resid")]:["w %","ρd",L("متوقع","pred"),L("باقٍ","resid")];
+ html+='<div class="tablewrap"><table><thead><tr>'+head.map(h=>"<th>"+esc(h)+"</th>").join("")+"</tr></thead><tbody>"+
+  c.resid.slice(0,50).map(r=>"<tr>"+r.map((v,idx)=>'<td class="'+(idx?"v":"")+'">'+fmt(v,3)+"</td>").join("")+"</tr>").join("")+
+  "</tbody></table></div>";
+ if(c.resid.length>50)html+='<p class="figcap">'+esc(L("عُرضت أول 50 نقطة من "+c.resid.length,"Showing first 50 of "+c.resid.length+" points"))+"</p>";
+ out.innerHTML=html;
+ const w=[];
+ if(c.truncated)w.push([L("اقتُطع الإدخال عند 5000 نقطة؛ تجوهلت "+c.truncated+" صفاً إضافياً.","Input truncated at 5000 points; "+c.truncated+" extra rows ignored."),"warn"]);
+ if(c.type==="shear"&&c.c<0)w.push([L("c سالب من الانحدار: غير فيزيائي غالباً — بيانات/مدى σ يحتاج مراجعة، لا تستخدمه تصميمياً.","Negative c from regression: usually unphysical — review data/σ range; do not use in design."),"warn"]);
+ if(c.type==="shear"&&(c.phi<0||c.phi>50))w.push([L("φ خارج مدى معتاد (0–50°) — تحقق من البيانات.","φ outside usual range (0–50°) — check data."),"warn"]);
+ if(c.type==="proctor"&&c.a>=-1e-7)w.push([L("القطع غير مقعر فعلياً (a≈0 أو موجب): لا optimum داخلي — أعد الفحص بمدى w أوسع.","Parabola not meaningfully concave (a≈0 or positive): no interior optimum — retest over wider w range."),"bad"]);
+ if(c.type==="proctor"&&c.wOpt!==null&&(c.wOpt<c.xmin||c.wOpt>c.xmax))w.push([L("w الأمثل خارج مدى البيانات المقاسة — استقراء غير موثوق.","Optimum w outside measured range — unreliable extrapolation."),"warn"]);
+ if(c.r2!==null&&c.r2<.8)w.push([L("R² منخفض (<0.8): ملاءمة ضعيفة.","Low R² (<0.8): weak fit."),"warn"]);
+ warn.innerHTML=warnHtml(w);
+}
+
+/* ---------- export ---------- */
+function exportRows(){
+ if(!state)compute();
+ const {o,soil,comp,cons,shear,bear}=state;
+ const rows=[
+  ["soil","uscs_simplified",soil.uscs,""],["soil","saturation_pct",soil.S*100,"%"],
+  ["soil","porosity_pct",soil.n*100,"%"],["soil","gamma_d",soil.gd,"kN/m3"],
+  ["soil","gamma_moist",soil.g,"kN/m3"],["soil","gamma_sat",soil.gsat,"kN/m3"],
+  ["soil","gamma_submerged",soil.gprime,"kN/m3"],["soil","PI_pct",soil.PI,"%"],
+  ["soil","LI",soil.LI,""],["soil","activity",soil.activity,""],
+  ["compaction","relative_compaction_pct",comp.RC,"%"],["compaction","void_ratio",comp.eC,""],
+  ["compaction","saturation_pct",comp.sC===null?null:comp.sC*100,"%"],
+  ["permeability","darcy_velocity",comp.v,"m/s"],["permeability","seepage_velocity",comp.vs,"m/s"],
+  ["permeability","discharge",comp.q,"m3/s"],["permeability","critical_gradient",comp.ic,""],
+  ["permeability","piping_FS",comp.fsPipe,""],["stress","sigma_total",comp.sigma,"kPa"],
+  ["stress","pore_pressure",comp.u,"kPa"],["stress","sigma_effective",comp.sigmaP,"kPa"],
+  ["consolidation","settlement_mm",cons.sc*1000,"mm"],["consolidation","t90_yr",cons.t90,L("سنة","yr")],
+  ["consolidation","t50_yr",cons.t50,L("سنة","yr")],["consolidation","U_pct",cons.U*100,"%"],
+  ["consolidation","settlement_at_t_mm",cons.st*1000,"mm"],
+  ["shear","tau_f",shear.tauF,"kPa"],["shear","sigma1",shear.s1,"kPa"],["shear","sigma3",shear.s3,"kPa"],
+  ["shear","tau_max",shear.R,"kPa"],["shear","phi_triaxial_c0_deg",shear.phiTri,"deg"],
+  ["bearing","Nc",bear.f.Nc,""],["bearing","Nq",bear.f.Nq,""],["bearing","Ngamma",bear.f.Ng,""],
+  ["bearing","qu",bear.qu,"kPa"],["bearing","qall",bear.qall,"kPa"],["bearing","FS_actual",bear.fsAct,""],
+  ["earth","Ka",bear.Ka,""],["earth","Kp",bear.Kp,""],["earth","K0_jaky",bear.K0,""],
+  ["earth","Pa",bear.Pa,"kN/m"],["earth","Pp",bear.Pp,"kN/m"],["earth","tension_crack_z0",bear.z0,"m"],
+  ["slope","FS",bear.fsSlope,""],["slope","FS_dry",bear.fsDry,""]];
+ if(csvState&&csvState.ok){
+  if(csvState.type==="shear")rows.push(["csv_shear","c",csvState.c,"kPa"],["csv_shear","phi_deg",csvState.phi,"deg"],["csv_shear","R2",csvState.r2,""],["csv_shear","label",csvState.label,""]);
+  else rows.push(["csv_proctor","w_opt_pct",csvState.wOpt,"%"],["csv_proctor","rho_d_max",csvState.rhoMax,"Mg/m3"],["csv_proctor","R2",csvState.r2,""],["csv_proctor","label",csvState.label,""]);
+ }
+ return rows.filter(r=>typeof r[2]==="string"||Number.isFinite(r[2]));}
+function csvCell(v){
+ let s=String(v===null||v===undefined?"":v);
+ if(typeof v!=="number"&&/^[=+\-@\t\r]/.test(s))s="'"+s;
+ return '"'+s.replace(/"/g,'""')+'"';}
+function download(name,content,type){
+ const blob=new Blob([content],{type});const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();
+ setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},400);}
+
+/* ---------- language ---------- */
+function setLang(l,announce){
+ const changed=l!==lang;
+ lang=l;
+ document.documentElement.lang=l;
+ document.documentElement.dir=l==="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-ar]").forEach(el=>{el.textContent=l==="ar"?el.dataset.ar:el.dataset.en;});
+ document.querySelectorAll("[data-ar-label]").forEach(el=>{el.setAttribute("aria-label",l==="ar"?el.dataset.arLabel:el.dataset.enLabel);});
+ $("langAr").setAttribute("aria-pressed",String(l==="ar"));
+ $("langEn").setAttribute("aria-pressed",String(l==="en"));
+ try{localStorage.setItem("lab19-lang",l);}catch(e){}
+ renderQuick();compute();renderLog();
+ document.querySelectorAll("#sabMsgs .msg[data-ar]").forEach(el=>{el.textContent=l==="ar"?el.dataset.ar:el.dataset.en;});
+ if(announce&&changed)logEvent("بُدّلت اللغة إلى العربية","Language switched to English");
+}
+
+/* ---------- Sabouna ---------- */
+const sabHistory=[];
+function sabAdd(text,who){
+ const d=document.createElement("div");d.className="msg "+who;d.textContent=text;
+ $("sabMsgs").appendChild(d);$("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;return d;}
+function renderQuick(){
+ const qs=isAr()?
+  ["ما قدرة التحمل الحالية؟","كم هبوط الانضغاط الحالي؟","ما تصنيف التربة الحالي؟","ملخص لوحة التحكم"]:
+  ["What is the current bearing capacity?","How much is the current consolidation settlement?","What is the current soil classification?","Dashboard summary"];
+ $("sabQuick").innerHTML="";
+ qs.forEach(q=>{const b=document.createElement("button");b.type="button";b.textContent=q;
+  b.addEventListener("click",()=>{$("sabInput").value=q;$("sabForm").requestSubmit();});
+  $("sabQuick").appendChild(b);});}
+function normTok(w){
+ w=w.replace(/[إأآ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه");
+ if(w.length>4&&w.startsWith("وال"))w=w.slice(1);
+ if(w.length>3&&w.startsWith("ال"))w=w.slice(2);
+ if(/sses$/.test(w))w=w.slice(0,-2);
+ if(/^[a-z]+s$/.test(w)&&w.length>3)w=w.slice(0,-1);
+ return w;}
+function normTokens(s){
+ return String(s).toLowerCase().replace(/[\u064B-\u065F\u0670]/g,"").replace(/[؟،؛٪.,!?;:%()«»"'']/g," ")
+  .split(/[^a-z0-9\u0600-\u06FF]+/).filter(Boolean).map(normTok);}
+function hasPhrase(tokens,phrases){
+ const joined=" "+tokens.join(" ")+" ";
+ return phrases.some(p=>joined.includes(" "+normTokens(p).join(" ")+" "));}
+function sabLocal(q){
+ if(!state)compute();
+ const {soil,comp,cons,shear,bear,o}=state;
+ const t=normTokens(q);
+ const identity=hasPhrase(t,["اسمك","من انت","من صنعك","من طورك","من صممك","من مطورك","من هو مطورك","من المطور","عرفي عن نفسك","عرف عن نفسك","your name","who are you","who made you","who developed you","who created you","who is your developer","your developer"]);
+ if(identity)return L("أنا صابونة AI، مساعدة هذا المختبر. صانعي ومطوري هو المطور مرتضى (Developer Mortada).",
+  "I am Sabouna AI, this lab's assistant. My maker and developer is Developer Mortada (المطور مرتضى).");
+ const strongDef=hasPhrase(t,["اشرح","شرح","عرف","تاريخ","من اخترع","اخترع","explain","define","definition","history","who invented","invented","when was","procedure","methods","assumptions","comparison","vs","مقارنه","طريقه الفحص","خطوات"]);
+ if(strongDef)return null;
+ const live=hasPhrase(t,["الحالية","الحالي","حاليا","عندي","قيمتي","النتيجة","نتائجي","كم","احسب","اعرض","current","currently","my","result","results","how much","value","now","الان","calculate","compute","show","ملخص","summary","dashboard","لوحة"]);
+ const weakDef=hasPhrase(t,["ما هو","ما هي","شنو","what is","what are","tell me about"]);
+ if(weakDef&&!live)return null;
+ if(!live)return null;
+ const topics=[
+  [["قدرة التحمل","bearing","qu","qall","الاساس","الأساس","الأساسات","footing"],
+   ()=>L("قدرة التحمل القصوى الحالية qu = "+fmt(bear.qu,1)+" kPa، والمسموحة qall = "+fmt(bear.qall,1)+" kPa، وعامل الأمان الفعلي = "+fmt(bear.fsAct,2)+" (المطلوب "+fmt(o.fsReq,1)+"). عوامل مايرهوف تجريبية موسومة.",
+    "Current ultimate bearing capacity qu = "+fmt(bear.qu,1)+" kPa, allowable qall = "+fmt(bear.qall,1)+" kPa, actual FS = "+fmt(bear.fsAct,2)+" (required "+fmt(o.fsReq,1)+"). Meyerhof factors are labelled empirical.")],
+  [["انضغاط","هبوط","consolidation","settlement","t90"],
+   ()=>L("هبوط الانضغاط الأولي الحالي sc = "+fmt(cons.sc*1000,1)+" mm، وt90 = "+fmt(cons.t90,2)+" سنة، ودرجة الانضغاط عند زمنك U = "+fmt(cons.U*100,1)+"٪ (هبوط عند t = "+fmt(cons.st*1000,1)+" mm).",
+    "Current primary consolidation settlement sc = "+fmt(cons.sc*1000,1)+" mm, t90 = "+fmt(cons.t90,2)+" yr, and U at your time = "+fmt(cons.U*100,1)+"% (settlement at t = "+fmt(cons.st*1000,1)+" mm).")],
+  [["تصنيف","uscs","اتربرغ","أتربرغ","لدونة","classification","atterberg","plasticity"],
+   ()=>L("تصنيف تربتك الحالي (ناعم مبسط) "+soil.uscs+"، وPI = "+fmt(soil.PI,1)+"٪، وLI = "+fmt(soil.LI,2)+"، وهي "+(soil.above?"فوق":"تحت")+" خط A. التشبع S = "+fmt(soil.S*100,1)+"٪.",
+    "Your current soil classification (simplified fine-grained) is "+soil.uscs+", PI = "+fmt(soil.PI,1)+"%, LI = "+fmt(soil.LI,2)+", "+(soil.above?"above":"below")+" the A-line. Saturation S = "+fmt(soil.S*100,1)+"%.")],
+  [["دمك","بروكتور","compaction","proctor"],
+   ()=>L("الدمك النسبي الحالي RC = "+fmt(comp.RC,1)+"٪، والتشبع عند الدمك = "+(comp.sC===null?"—":fmt(comp.sC*100,1)+"٪")+"."+(csvState&&csvState.ok&&csvState.type==="proctor"?" من CSV بروكتور: w الأمثل = "+fmt(csvState.wOpt,2)+"٪ وρd القصوى = "+fmt(csvState.rhoMax,3)+" Mg/m³.":""),
+    "Current relative compaction RC = "+fmt(comp.RC,1)+"%, saturation at compaction = "+(comp.sC===null?"—":fmt(comp.sC*100,1)+"%")+"."+(csvState&&csvState.ok&&csvState.type==="proctor"?" From Proctor CSV: optimum w = "+fmt(csvState.wOpt,2)+"% and max ρd = "+fmt(csvState.rhoMax,3)+" Mg/m³.":""))],
+  [["نفاذية","دارسي","تدرج","انابيب","أنابيب","permeability","darcy","piping","gradient"],
+   ()=>L("سرعة دارسي الحالية v = "+fmt(comp.v,3)+" m/s، والتصريف q = "+fmt(comp.q,3)+" m³/s، والتدرج الحرج ic = "+fmt(comp.ic,3)+"، وعامل أمان الأنابيب = "+fmt(comp.fsPipe,2)+".",
+    "Current Darcy velocity v = "+fmt(comp.v,3)+" m/s, discharge q = "+fmt(comp.q,3)+" m³/s, critical gradient ic = "+fmt(comp.ic,3)+", piping FS = "+fmt(comp.fsPipe,2)+".")],
+  [["اجهاد","إجهاد","فعال","فعّال","effective stress","stress"],
+   ()=>L("عند عمق z الحالي: σ = "+fmt(comp.sigma,1)+" kPa، وu = "+fmt(comp.u,1)+" kPa، وσ′ = "+fmt(comp.sigmaP,1)+" kPa.",
+    "At your current depth z: σ = "+fmt(comp.sigma,1)+" kPa, u = "+fmt(comp.u,1)+" kPa, σ′ = "+fmt(comp.sigmaP,1)+" kPa.")],
+  [["قص","موهر","shear","mohr"],
+   ()=>L("مقاومة القص الحالية τf = "+fmt(shear.tauF,1)+" kPa عند σ المدخل، وσ1/σ3 = "+fmt(shear.s1,1)+" / "+fmt(shear.s3,1)+" kPa."+(csvState&&csvState.ok&&csvState.type==="shear"?" من CSV القص: c = "+fmt(csvState.c,1)+" kPa وφ = "+fmt(csvState.phi,1)+"°.":""),
+    "Current shear strength τf = "+fmt(shear.tauF,1)+" kPa at your σ, and σ1/σ3 = "+fmt(shear.s1,1)+" / "+fmt(shear.s3,1)+" kPa."+(csvState&&csvState.ok&&csvState.type==="shear"?" From shear CSV: c = "+fmt(csvState.c,1)+" kPa and φ = "+fmt(csvState.phi,1)+"°.":""))],
+  [["رانكين","ضغط التربة","rankine","earth pressure","ka","kp"],
+   ()=>L("حالياً Ka = "+fmt(bear.Ka,3)+" وKp = "+fmt(bear.Kp,3)+" وK0 = "+fmt(bear.K0,3)+"، والدفع الفعّال Pa = "+fmt(bear.Pa,1)+" kN/m وعمق شق الشد z0 = "+fmt(bear.z0,2)+" m.",
+    "Currently Ka = "+fmt(bear.Ka,3)+", Kp = "+fmt(bear.Kp,3)+", K0 = "+fmt(bear.K0,3)+", active thrust Pa = "+fmt(bear.Pa,1)+" kN/m and tension-crack depth z0 = "+fmt(bear.z0,2)+" m.")],
+  [["منحدر","المنحدرات","slope"],
+   ()=>L("عامل أمان المنحدر الحالي = "+fmt(bear.fsSlope,2)+" مع ru المدخلة، و"+fmt(bear.fsDry,2)+" جافاً.",
+    "Current slope FS = "+fmt(bear.fsSlope,2)+" with your ru, and "+fmt(bear.fsDry,2)+" dry.")],
+  [["لوحة","ملخص","dashboard","summary"],
+   ()=>L("ملخص حي: USCS "+soil.uscs+"، S="+fmt(soil.S*100,0)+"٪، RC="+fmt(comp.RC,0)+"٪، هبوط="+fmt(cons.sc*1000,0)+" mm، qu="+fmt(bear.qu,0)+" kPa، عامل أمان الأساس="+fmt(bear.fsAct,2)+"، المنحدر="+fmt(bear.fsSlope,2)+".",
+    "Live summary: USCS "+soil.uscs+", S="+fmt(soil.S*100,0)+"%, RC="+fmt(comp.RC,0)+"%, settlement="+fmt(cons.sc*1000,0)+" mm, qu="+fmt(bear.qu,0)+" kPa, footing FS="+fmt(bear.fsAct,2)+", slope FS="+fmt(bear.fsSlope,2)+".")],
+  [["تشبع","saturation","فراغات","void ratio","مؤشر اللدونة","plasticity index","pi"],
+   ()=>L("حالياً: التشبع S = "+fmt(soil.S*100,1)+"٪، نسبة الفراغات e = "+fmt(o.e,3)+"، المسامية n = "+fmt(soil.n*100,1)+"٪، وPI = "+fmt(soil.PI,1)+"٪.",
+    "Currently: saturation S = "+fmt(soil.S*100,1)+"%, void ratio e = "+fmt(o.e,3)+", porosity n = "+fmt(soil.n*100,1)+"%, PI = "+fmt(soil.PI,1)+"%.")],
+  [["csv","بياناتي","data"],
+   ()=>csvState&&csvState.ok?
+     (csvState.type==="shear"
+      ?L("آخر CSV قص مباشر: c = "+fmt(csvState.c,2)+" kPa، φ = "+fmt(csvState.phi,2)+"°، R² = "+fmt(csvState.r2,3)+" ("+csvState.n+" نقطة).",
+         "Latest direct-shear CSV: c = "+fmt(csvState.c,2)+" kPa, φ = "+fmt(csvState.phi,2)+"°, R² = "+fmt(csvState.r2,3)+" ("+csvState.n+" points).")
+      :L("آخر CSV بروكتور: w الأمثل = "+fmt(csvState.wOpt,2)+"٪، ρd القصوى = "+fmt(csvState.rhoMax,3)+" Mg/m³، R² = "+fmt(csvState.r2,3)+" ("+csvState.n+" نقطة).",
+         "Latest Proctor CSV: optimum w = "+fmt(csvState.wOpt,2)+"%, max ρd = "+fmt(csvState.rhoMax,3)+" Mg/m³, R² = "+fmt(csvState.r2,3)+" ("+csvState.n+" points)."))
+     :L("لا CSV محلل بعد. الصق sigma_kpa,tau_kpa أو w_pct,rho_d في وحدة البيانات أو جرّب عيّنة موسومة.",
+        "No CSV analysed yet. Paste sigma_kpa,tau_kpa or w_pct,rho_d in the data module or try a labelled sample.")]];
+ for(const [keys,fn] of topics){if(hasPhrase(t,keys))return fn();}
+ return null;}
+async function sabAsk(q){
+ sabAdd(q,"user");
+ const local=sabLocal(q);
+ if(local){sabAdd(local,"bot");sabHistory.push({role:"user",content:q},{role:"assistant",content:local});return;}
+ const priorHistory=sabHistory.slice(-10);
+ const wait=sabAdd(L("صابونة تفكر…","Sabouna is thinking…"),"bot");
+ try{
+  const ctrl=(typeof AbortController!=="undefined")?new AbortController():null;
+  const timer=ctrl?setTimeout(()=>ctrl.abort(),30000):null;
+  const res=await fetch("https://sabouna-ai-production.up.railway.app/api/assistant/chat",{
+   method:"POST",headers:{"Content-Type":"application/json"},signal:ctrl?ctrl.signal:undefined,
+   body:JSON.stringify({message:q,project:"LAB 19 Geotechnical Engineering & Foundation Lab",lang:lang,history:priorHistory})});
+  if(!res.ok){if(timer)clearTimeout(timer);throw new Error("http "+res.status);}
+  const data=await res.json();
+  if(timer)clearTimeout(timer);
+  const reply=(data&&(data.reply||data.message||data.answer||data.text))||"";
+  if(!reply)throw new Error("empty");
+  wait.textContent=String(reply);
+  sabHistory.push({role:"user",content:q},{role:"assistant",content:String(reply)});
+ }catch(e){
+  wait.textContent=L("تعذر الوصول إلى خدمة صابونة الآن — جرّب سؤالاً عن بياناتك الحية في هذا المختبر، أو أعد المحاولة لاحقاً.",
+   "Sabouna service is unreachable right now — try a question about your live lab data, or retry later.");
+ }
+ $("sabMsgs").scrollTop=$("sabMsgs").scrollHeight;}
+
+/* ---------- init ---------- */
+function init(){
+ renderControls();
+ document.querySelectorAll("input[type=number],select").forEach(el=>{
+  el.addEventListener("input",compute);el.addEventListener("change",compute);});
+ $("langAr").addEventListener("click",()=>setLang("ar",true));
+ $("langEn").addEventListener("click",()=>setLang("en",true));
+ $("exportCsv").addEventListener("click",()=>{
+  const rows=exportRows();
+  const csv="section,key,value,unit\n"+rows.map(r=>r.map(csvCell).join(",")).join("\n");
+  download("lab19-geotechnical-results.csv",csv,"text/csv;charset=utf-8");
+  logEvent("صُدّرت النتائج CSV ("+rows.length+" صفاً)","Exported results CSV ("+rows.length+" rows)");});
+ $("exportJson").addEventListener("click",()=>{
+  const rows=exportRows();
+  download("lab19-geotechnical-results.json",JSON.stringify({lab:"LAB 19 Geotechnical Engineering & Foundation Lab",developer:"Developer Mortada",exportedAt:new Date().toISOString(),results:rows.map(r=>({section:r[0],key:r[1],value:r[2],unit:r[3]}))},null,2),"application/json");
+  logEvent("صُدّرت النتائج JSON ("+rows.length+" صفاً)","Exported results JSON ("+rows.length+" rows)");});
+ const runCsv=(label)=>{
+  csvState=analyzeCsv($("csvText").value,label);renderCsv();
+  if(csvState.ok)logEvent("حُلّل CSV ("+(csvState.type==="shear"?"قص مباشر":"بروكتور")+"، "+csvState.n+" نقطة"+(label==="synthetic"?"، عيّنة اصطناعية موسومة":"")+")",
+   "Analysed CSV ("+(csvState.type==="shear"?"direct shear":"Proctor")+", "+csvState.n+" points"+(label==="synthetic" ?", labelled synthetic sample":"")+")");
+  else logEvent("فشل تحليل CSV: "+csvState.msg.ar,"CSV analysis failed: "+csvState.msg.en);};
+ $("csvAnalyze").addEventListener("click",()=>runCsv("user"));
+ $("csvSampleShear").addEventListener("click",()=>{
+  // synthetic teaching data: tau = 18 + sigma*tan(29deg) with deterministic wobble
+  const lines=["sigma_kpa,tau_kpa"];
+  [25,50,100,150,200,300].forEach((s,idx)=>{
+   const tau=18+s*Math.tan(29*D2R)*(1+((idx%3)-1)*.015);
+   lines.push(s+","+tau.toFixed(2));});
+  $("csvText").value=lines.join("\n");runCsv("synthetic");});
+ $("csvSampleProctor").addEventListener("click",()=>{
+  // synthetic teaching data: rho_d = 1.94 - 0.006*(w-12.5)^2 with deterministic wobble
+  const lines=["w_pct,rho_d"];
+  [6,8,10,12,14,16,18].forEach((w,idx)=>{
+   const rho=1.94-.006*Math.pow(w-12.5,2)+((idx%3)-1)*.004;
+   lines.push(w+","+rho.toFixed(3));});
+  $("csvText").value=lines.join("\n");runCsv("synthetic");});
+ $("csvFile").addEventListener("change",ev=>{
+  const f=ev.target.files&&ev.target.files[0];ev.target.value="";if(!f)return;
+  if(f.size>200000){csvState={ok:false,label:"user",msg:{ar:"الملف أكبر من 200KB.",en:"File larger than 200KB."}};renderCsv();logEvent("فشل استيراد CSV: الملف أكبر من 200KB","CSV import failed: file larger than 200KB");return;}
+  const reader=new FileReader();
+  reader.onload=()=>{$("csvText").value=String(reader.result||"");runCsv("user");};
+  reader.onerror=()=>{csvState={ok:false,label:"user",msg:{ar:"تعذرت قراءة الملف.",en:"Could not read file."}};renderCsv();logEvent("فشل استيراد CSV: تعذرت قراءة الملف","CSV import failed: could not read file");};
+  reader.readAsText(f);});
+ // Sabouna panel + eyes
+ const btn=$("sabBtn"),panel=$("sabPanel");
+ btn.addEventListener("click",()=>{
+  const open=panel.classList.toggle("open");
+  btn.setAttribute("aria-expanded",String(open));
+  if(open&&!$("sabMsgs").children.length){
+   const g=sabAdd(L("مرحباً! أنا صابونة AI. اسألني عن بياناتك الحية هنا — قدرة التحمل، الهبوط، التصنيف — أو أي سؤال عام.",
+    "Hi! I am Sabouna AI. Ask me about your live data here — bearing capacity, settlement, classification — or any general question."),"bot");
+   g.dataset.ar="مرحباً! أنا صابونة AI. اسألني عن بياناتك الحية هنا — قدرة التحمل، الهبوط، التصنيف — أو أي سؤال عام.";
+   g.dataset.en="Hi! I am Sabouna AI. Ask me about your live data here — bearing capacity, settlement, classification — or any general question.";}
+  if(open)$("sabInput").focus();});
+ $("sabClose").addEventListener("click",()=>{panel.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.focus();});
+ document.addEventListener("keydown",e=>{if(e.key==="Escape"&&panel.classList.contains("open")){panel.classList.remove("open");btn.setAttribute("aria-expanded","false");btn.focus();}});
+ $("sabForm").addEventListener("submit",e=>{
+  e.preventDefault();const q=$("sabInput").value.trim();if(!q)return;
+  $("sabInput").value="";sabAsk(q);});
+ const reducedMotion=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+ document.addEventListener("pointermove",e=>{
+  if(reducedMotion)return;
+  const r=btn.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const dx=e.clientX-cx,dy=e.clientY-cy,d=Math.hypot(dx,dy)||1;
+  const mx=clamp(dx/d*3,-3,3),my=clamp(dy/d*3,-3,3);
+  btn.querySelectorAll(".pupil").forEach(p=>{p.style.transform="translate("+mx+"px,"+my+"px)";});});
+ setLang(lang,false);
+ logEvent("بدأ مختبر الهندسة الجيوتقنية والأساسات — 14 مؤشراً حياً","Geotechnical & Foundation Lab started — 14 live indicators");
+}
+document.addEventListener("DOMContentLoaded",init);
+
+</script>
+<script>
+/* ===== MORTADA ANIMATION SYSTEM v2 (MZ-ANIM-V2-ALL) — مشهد بطل حي + جسيمات أمامية ===== */
+(function(){
+"use strict";
+var THEME="network",CAP="LIVE NETWORK · REAL-TIME MOTION";
+var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+var COL=["#34ffb2","#38e1ff","#8a7dff","#ff5ea8","#ffd166"];
+function mkScene(){
+  var host=document.querySelector("header.hero, .hero, header, nav")||document.querySelector(".wrap,main,.container")||document.body;
+  var d=document.createElement("div");d.className="mz-scene";d.setAttribute("aria-hidden","true");
+  d.innerHTML='<canvas></canvas><div class="mz-cap">'+CAP+'</div>';
+  if(host===document.body||host.classList.contains("wrap")||host.tagName==="MAIN"){host.insertBefore(d,host.firstChild);}
+  else if(host.parentNode){host.parentNode.insertBefore(d,host.nextSibling);}
+  return d.querySelector("canvas");
+}
+var cv=mkScene(),ctx=cv.getContext("2d"),W=0,H=0,t=0,raf=0,running=true;
+var pc=document.createElement("canvas");pc.className="mz-particles";pc.setAttribute("aria-hidden","true");
+document.body.appendChild(pc);var px=pc.getContext("2d"),parts=[];
+function resize(){
+  var r=(cv.parentNode||cv).getBoundingClientRect(),dpr=Math.min(window.devicePixelRatio||1,2);
+  W=Math.max(r.width,50);H=Math.max(r.height,50);
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  pc.width=innerWidth;pc.height=innerHeight;
+  var n=Math.min(46,Math.max(20,Math.round(innerWidth/28)));parts=[];
+  for(var i=0;i<n;i++)parts.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+    r:1+Math.random()*2.2,s:.25+Math.random()*.7,c:COL[i%COL.length],p:Math.random()*6.28});
+}
+function glow(x,y,r,c){var g=ctx.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,c);g.addColorStop(1,"rgba(0,0,0,0)");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(x,y,r,0,6.283);ctx.fill();}
+function orbitScene(cx,cy,R){
+  glow(cx,cy,R*1.15,"rgba(56,225,255,.30)");
+  var g=ctx.createRadialGradient(cx-R*.35,cy-R*.4,R*.1,cx,cy,R);
+  g.addColorStop(0,"#7df3ff");g.addColorStop(.55,"#1d7fd6");g.addColorStop(1,"#062a5e");
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,6.283);ctx.fill();
+  ctx.strokeStyle="rgba(190,245,255,.55)";ctx.lineWidth=1;
+  for(var i=-2;i<=2;i++){ctx.beginPath();ctx.ellipse(cx,cy,R*Math.abs(Math.cos(t*.5+i*.63))+.01,R,0,0,6.283);ctx.stroke();
+    ctx.beginPath();ctx.ellipse(cx,cy+i*R*.36,R*Math.cos(i*.36),R*.16,0,0,6.283);ctx.stroke();}
+  for(var k=0;k<4;k++){var rx=R*(1.45+k*.34),ry=rx*.42,tilt=-.42+k*.2;
+    ctx.save();ctx.translate(cx,cy);ctx.rotate(tilt);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.75;ctx.lineWidth=1.6;
+    ctx.beginPath();ctx.ellipse(0,0,rx,ry,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<3;s++){var a=t*(.55-k*.08)+s*2.09+k,sx=Math.cos(a)*rx,sy=Math.sin(a)*ry;
+      ctx.strokeStyle=COL[k];ctx.setLineDash([4,7]);ctx.lineDashOffset=-t*36;ctx.globalAlpha=.65;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(sx,sy);ctx.stroke();ctx.setLineDash([]);ctx.globalAlpha=1;
+      glow(sx,sy,17,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(sx,sy,3.4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  var pr=(t*46)%(R*1.9);ctx.strokeStyle="rgba(52,255,178,"+(0.75*(1-pr/(R*1.9)))+")";ctx.lineWidth=2;
+  ctx.beginPath();ctx.arc(cx,cy,R+pr,0,6.283);ctx.stroke();
+}
+function networkScene(cx,cy,R){
+  var N=11,nodes=[];
+  for(var i=0;i<N;i++){var a=t*.22+i*(6.283/N),rr=R*(1.25+((i*37)%10)/16);
+    nodes.push({x:cx+Math.cos(a)*rr*1.55,y:cy+Math.sin(a)*rr*.72,c:COL[i%COL.length]});}
+  glow(cx,cy,R*1.5,"rgba(138,125,255,.34)");
+  nodes.forEach(function(n,i){
+    ctx.strokeStyle="rgba(56,225,255,.4)";ctx.lineWidth=1.2;
+    ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(n.x,n.y);ctx.stroke();
+    var m=nodes[(i+1)%N];ctx.strokeStyle="rgba(138,125,255,.30)";
+    ctx.beginPath();ctx.moveTo(n.x,n.y);ctx.lineTo(m.x,m.y);ctx.stroke();
+    var p=((t*.35)+(i*.17))%1;glow(cx+(n.x-cx)*p,cy+(n.y-cy)*p,13,n.c);
+    glow(n.x,n.y,24,n.c);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(n.x,n.y,4,0,6.283);ctx.fill();});
+  glow(cx,cy,44,"rgba(52,255,178,.8)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(cx,cy,11+Math.sin(t*3)*2,0,6.283);ctx.fill();
+}
+function waveScene(cx,cy,R){
+  for(var k=0;k<5;k++){ctx.strokeStyle=COL[k];ctx.lineWidth=2.6-k*.3;ctx.globalAlpha=.95-k*.13;
+    ctx.shadowColor=COL[k];ctx.shadowBlur=13;ctx.beginPath();
+    for(var x=0;x<=W;x+=5){var y=cy+Math.sin(x*.016+t*(1.6+k*.35)+k*1.25)*(26+k*13)*Math.sin(x/W*Math.PI);
+      x===0?ctx.moveTo(x,y):ctx.lineTo(x,y);}
+    ctx.stroke();ctx.shadowBlur=0;ctx.globalAlpha=1;}
+  for(var i=0;i<26;i++){var bx=(i/25)*W,bh=Math.abs(Math.sin(t*2.4+i*1.7))*(34+((i*53)%46));
+    ctx.fillStyle=COL[i%COL.length];ctx.globalAlpha=.5;
+    ctx.fillRect(bx-3,H-34-bh,6,bh);ctx.globalAlpha=1;}
+}
+function atomScene(cx,cy,R){
+  glow(cx,cy,R*1.4,"rgba(255,94,168,.30)");
+  for(var k=0;k<4;k++){ctx.save();ctx.translate(cx,cy);ctx.rotate(k*Math.PI/4+t*.14);
+    ctx.strokeStyle=COL[k];ctx.globalAlpha=.8;ctx.lineWidth=1.8;
+    ctx.beginPath();ctx.ellipse(0,0,R*1.9,R*.68,0,0,6.283);ctx.stroke();ctx.globalAlpha=1;
+    for(var s=0;s<2;s++){var a=t*(1.1+k*.22)+s*Math.PI,ex=Math.cos(a)*R*1.9,ey=Math.sin(a)*R*.68;
+      glow(ex,ey,19,COL[k]);ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(ex,ey,4,0,6.283);ctx.fill();}
+    ctx.restore();}
+  glow(cx,cy,52,"rgba(255,209,102,.85)");ctx.fillStyle="#fff7e0";
+  ctx.beginPath();ctx.arc(cx,cy,16+Math.sin(t*3.4)*3,0,6.283);ctx.fill();
+}
+function circuitScene(cx,cy,R){
+  ctx.lineWidth=2;
+  for(var i=0;i<14;i++){var y=24+i*((H-48)/13),x0=(i%3)*70+16;
+    ctx.strokeStyle=COL[i%COL.length];ctx.globalAlpha=.55;ctx.beginPath();
+    ctx.moveTo(x0,y);ctx.lineTo(cx-R+((i*67)%90),y);ctx.lineTo(cx-R+((i*67)%90),cy+((i%5)-2)*26);
+    ctx.lineTo(cx,cy+((i%5)-2)*26);ctx.stroke();ctx.globalAlpha=1;
+    var p=((t*.5)+(i*.13))%1;glow(x0+(cx-x0)*p,y,12,COL[i%COL.length]);}
+  var s=R*1.05;ctx.save();ctx.translate(cx,cy);
+  ctx.fillStyle="rgba(8,24,48,.92)";ctx.strokeStyle="#38e1ff";ctx.lineWidth=2.4;
+  ctx.shadowColor="#38e1ff";ctx.shadowBlur=26;
+  ctx.beginPath();ctx.roundRect(-s/2,-s/2,s,s,16);ctx.fill();ctx.stroke();ctx.shadowBlur=0;
+  ctx.strokeStyle="rgba(52,255,178,.85)";
+  for(var j=0;j<6;j++){var o=-s/2+12+j*(s-24)/5;
+    ctx.beginPath();ctx.moveTo(o,-s/2);ctx.lineTo(o,-s/2-20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(o,s/2);ctx.lineTo(o,s/2+20);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(-s/2,o);ctx.lineTo(-s/2-20,o);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(s/2,o);ctx.lineTo(s/2+20,o);ctx.stroke();}
+  glow(0,0,s*.62,"rgba(52,255,178,.55)");ctx.fillStyle="#eafff5";
+  ctx.beginPath();ctx.arc(0,0,13+Math.sin(t*3.2)*3,0,6.283);ctx.fill();ctx.restore();
+}
+function codeScene(cx,cy,R){
+  ctx.font="700 17px monospace";ctx.textAlign="center";
+  var glyphs="01<>{}[]();=+-*/#@$%";
+  for(var i=0;i<Math.floor(W/34);i++){var x=20+i*34,sp=44+((i*71)%70),off=(t*sp+i*97)%(H+160);
+    for(var j=0;j<7;j++){var y=off-j*24;if(y<8||y>H-8)continue;
+      ctx.fillStyle=COL[(i+j)%COL.length];ctx.globalAlpha=1-j*.13;
+      ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=j===0?14:0;
+      ctx.fillText(glyphs[(i*7+j+Math.floor(t*2))%glyphs.length],x,y);}}
+  ctx.shadowBlur=0;ctx.globalAlpha=1;glow(cx,cy,R*1.2,"rgba(52,255,178,.26)");
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  var cx=W/2,cy=H/2-8,R=Math.min(W,H)*.27;
+  ({orbit:orbitScene,network:networkScene,wave:waveScene,atom:atomScene,
+    circuit:circuitScene,code:codeScene}[THEME]||networkScene)(cx,cy,R);
+  px.clearRect(0,0,innerWidth,innerHeight);
+  parts.forEach(function(p){p.y-=p.s;p.x+=Math.sin(t*1.4+p.p)*.35;
+    if(p.y<-6){p.y=innerHeight+6;p.x=Math.random()*innerWidth;}
+    px.globalAlpha=.55+.45*Math.sin(t*2.6+p.p);px.fillStyle=p.c;
+    px.shadowColor=p.c;px.shadowBlur=9;
+    px.beginPath();px.arc(p.x,p.y,p.r,0,6.283);px.fill();});
+  px.globalAlpha=1;px.shadowBlur=0;
+}
+function loop(){if(!running)return;t+=.016;draw();raf=requestAnimationFrame(loop);}
+resize();addEventListener("resize",function(){resize();if(reduced)draw();});
+if(reduced){t=1.2;draw();}
+else{loop();
+  document.addEventListener("visibilitychange",function(){
+    running=!document.hidden;if(running)loop();else cancelAnimationFrame(raf);});}
+})();
+
+</script>
+</body>
+</html>
